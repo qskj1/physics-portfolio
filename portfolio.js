@@ -38,6 +38,12 @@ const skillRows={
   earth:[['SpaceLab',0],['Seismo',2],['ClimateLab',1]],
   data:[['MotionLab',2],['Miqyas',0],['DataPhys',0]]
 };
+// Display order: most visually striking first. The same order holds inside every field filter,
+// and the first eight form the Featured group. Projects not listed here go last.
+const showcase=["Genesis","Project-Infinity","LaserLab","HydroLab","AutoPhys","NuclearPower","AcceleratorLab","PetroPhys","SpaceLab","Seismo","Madar","CoolTech","ClimateLab","WaveLab","FluidLab","SemiFab","Spectra","AstroSky","BioPhys","GeoMag","AtmoLab","RadSafe","CryoLab","GridSim","ThermoScan","MedPhys","ElectroLab","DesalLab","MaterialsLab","NanoLab","Miqyas","MotionLab","OptiBench","MicroscopyLab","QualityScope","SensorLab","AcoustiLab","DataPhys"];
+const place=p=>{const i=showcase.indexOf(p.id);return i<0?showcase.length:i};
+projects.sort((a,b)=>place(a)-place(b));
+projects.forEach((p,i)=>p.featured=i<8);
 let language=0, field='all', figure=0, current, origin;
 try {language=Number(localStorage.getItem('physPortfolio.language')==='ar')} catch {}
 const tr=(en,ar)=>language?ar:en;

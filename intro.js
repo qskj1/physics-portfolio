@@ -10,7 +10,7 @@
     : {name: 'Siraj Qutb', sub: 'Physics graduate · Interactive scientific software', skip: 'Skip'};
   // Reduced motion: no moving dots, only the name fading in.
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const HOLD = calm ? 2.2 : 2.8, MINT = '94,242,210', AMBER = '255,180,84';
+  const HOLD = calm ? 3.4 : 4.6, MINT = '94,242,210', AMBER = '255,180,84';
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = v => (v = clamp(v), v * v * (3 - 2 * v));
   const layer = document.createElement('div');
@@ -103,7 +103,7 @@
     document.body.append(layer);
     skip.focus({preventScroll: true});
     for (const type of ['pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(type, leave, {passive: true});
-    setTimeout(leave, 5000);
+    setTimeout(leave, 7000);
     const fonts = ['700 100px Space', '700 100px Vazir', '400 16px DM', '400 16px Vazir'].map(f => document.fonts.load(f, text.name));
     Promise.race([Promise.all(fonts), new Promise(r => setTimeout(r, 800))]).then(() => { if (!gone) begin(); }).catch(leave);
   } catch {
