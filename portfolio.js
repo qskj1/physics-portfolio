@@ -38,9 +38,10 @@ const skillRows={
   earth:[['SpaceLab',0],['Seismo',2],['ClimateLab',1]],
   data:[['MotionLab',2],['Miqyas',0],['DataPhys',0]]
 };
-// Display order: most visually striking first. The same order holds inside every field filter,
+// Display order: visually striking first, mixed so similar-looking projects and same-field
+// projects are never back to back. The same order holds inside every field filter,
 // and the first eight form the Featured group. Projects not listed here go last.
-const showcase=["Genesis","Project-Infinity","LaserLab","HydroLab","AutoPhys","NuclearPower","AcceleratorLab","PetroPhys","SpaceLab","Seismo","Madar","CoolTech","ClimateLab","WaveLab","FluidLab","SemiFab","Spectra","AstroSky","BioPhys","GeoMag","AtmoLab","RadSafe","CryoLab","GridSim","ThermoScan","MedPhys","ElectroLab","DesalLab","MaterialsLab","NanoLab","Miqyas","MotionLab","OptiBench","MicroscopyLab","QualityScope","SensorLab","AcoustiLab","DataPhys"];
+const showcase=["Genesis","HydroLab","LaserLab","NuclearPower","ClimateLab","AutoPhys","Project-Infinity","AcceleratorLab","PetroPhys","WaveLab","GeoMag","SemiFab","CoolTech","SpaceLab","BioPhys","FluidLab","Spectra","AtmoLab","CryoLab","RadSafe","Seismo","GridSim","MedPhys","Madar","ThermoScan","MaterialsLab","AstroSky","ElectroLab","NanoLab","Miqyas","OptiBench","MotionLab","MicroscopyLab","QualityScope","AcoustiLab","SensorLab","DesalLab","DataPhys"];
 const place=p=>{const i=showcase.indexOf(p.id);return i<0?showcase.length:i};
 projects.sort((a,b)=>place(a)-place(b));
 projects.forEach((p,i)=>p.featured=i<8);
