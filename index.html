@@ -4,18 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#081521">
-  <title>PhysPortfolio · Siraj | Interactive scientific software</title>
-  <meta name="description" content="Siraj’s physics portfolio. Explore offline scientific software for experiments, simulation, measurement and data analysis.">
+  <title>Siraj Qutb — Physics graduate · Interactive scientific software</title>
+  <meta name="description" content="Siraj Qutb is a physics graduate in Saudi Arabia building interactive scientific software: 38 bilingual projects in measurement, simulation and data analysis.">
+  <script>try{if(!sessionStorage.getItem('physIntro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},4500)}}catch(e){}</script>
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="styles.css">
   <script defer src="catalog.js"></script>
   <script defer src="portfolio.js"></script>
+  <script defer src="wave.js"></script>
+  <script defer src="intro.js"></script>
 </head>
 <body id="overview">
   <a class="skip" href="#projects" data-ar="انتقل إلى المشاريع">Skip to projects</a>
   <header>
     <div class="wrap head">
-      <a class="wordmark" href="#overview" dir="ltr"><img src="assets/mark.svg" width="38" height="38" alt="">Phys<span>Portfolio</span></a>
+      <a class="wordmark" href="#overview" dir="ltr"><img src="assets/mark.svg" width="38" height="38" alt=""><span data-ar="سراج قطب">Siraj Qutb</span></a>
       <nav id="nav" aria-label="Main" data-label="التنقّل الرئيسي">
         <a href="#overview" aria-current="location" data-ar="نبذة عني">Overview</a>
         <a href="#projects" data-ar="المشاريع">Projects</a>
@@ -30,24 +33,30 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="intro">
+      <canvas id="wave" aria-hidden="true"></canvas>
       <div class="wrap heroInner">
         <div class="lead">
           <div class="status"><span class="dot"></span><span data-ar="أبحث عن فرصة في مجال الفيزياء">Open to physics roles</span><span class="bar"></span><i data-icon="pin"></i><span data-ar="السعودية">Saudi Arabia</span></div>
-          <h1 id="intro"><span data-ar="مرحبًا، أنا ">Hi, I’m </span><em data-ar="سراج">Siraj</em>.</h1>
-          <p data-ar="خريج فيزياء أطوّر برمجيات علمية تفاعلية. استكشف ٣٨ مشروعًا باللغتين العربية والإنجليزية في القياس والمحاكاة وتحليل البيانات.">I’m a physics graduate building interactive scientific software. Explore 38 bilingual projects in measurement, simulation and data analysis.</p>
+          <h1 id="intro" data-ar="سراج قطب">Siraj Qutb</h1>
+          <p class="role" data-ar="خريج فيزياء، أبني برمجيات علمية تفاعلية.">Physics graduate building interactive scientific software.</p>
+          <p class="more" data-ar="استكشف مشاريع ثنائية اللغة في القياس والمحاكاة وتحليل البيانات.">Explore bilingual projects in measurement, simulation and data analysis.</p>
           <div class="actions">
             <a class="btn primary" href="#projects"><span data-ar="استكشف المشاريع">Explore projects</span><i data-icon="down"></i></a>
             <a class="btn secondary" id="pdf" href="downloads/Siraj-Portfolio-EN.pdf" download><i data-icon="download"></i><span data-ar="ملف الأعمال">Portfolio PDF</span></a>
           </div>
         </div>
-        <figure class="plot">
-          <div class="mesh"><img id="figure" src="assets/figure-0.webp" width="1700" height="960" fetchpriority="high" alt=""></div>
-          <figcaption>
-            <button id="previous" aria-label="Previous figure" data-label="الشكل السابق"><i class="flip" data-icon="left"></i></button>
-            <span aria-live="polite" id="figlabel"></span>
-            <button id="next" aria-label="Next figure" data-label="الشكل التالي"><i class="flip" data-icon="right"></i></button>
-          </figcaption>
-        </figure>
+      </div>
+      <div class="wrap heroBase">
+        <div class="stats">
+          <div><strong id="statProjects"></strong><span data-ar="مشروعًا تفاعليًا">Interactive projects</span></div>
+          <div><strong id="statFields"></strong><span data-ar="مجالات فيزيائية">Physics fields</span></div>
+          <div><strong id="statLanguages"></strong><span data-ar="لغتان: العربية والإنجليزية">Languages: English and Arabic</span></div>
+        </div>
+        <div class="figctl">
+          <button id="previous" aria-label="Previous figure" data-label="الشكل السابق"><i class="flip" data-icon="left"></i></button>
+          <span aria-live="polite" id="figlabel"></span>
+          <button id="next" aria-label="Next figure" data-label="الشكل التالي"><i class="flip" data-icon="right"></i></button>
+        </div>
       </div>
     </section>
     <section id="projects" class="wrap section">
@@ -80,8 +89,8 @@
     </section>
   </main>
   <footer>
-    <div class="wrap foot"><a class="wordmark" href="#overview" dir="ltr"><img src="assets/mark.svg" alt="" width="32" height="32">Phys<span>Portfolio</span></a>
-      <span data-ar="سراج · خريج فيزياء · السعودية">Siraj · Physics graduate · Saudi Arabia</span>
+    <div class="wrap foot"><a class="wordmark" href="#overview" dir="ltr"><img src="assets/mark.svg" alt="" width="32" height="32"><span data-ar="سراج قطب">Siraj Qutb</span></a>
+      <span data-ar="خريج فيزياء · السعودية">Physics graduate · Saudi Arabia</span>
       <a class="back" href="#overview"><span data-ar="العودة للأعلى">Back to top</span><i data-icon="up"></i></a>
     </div>
   </footer>

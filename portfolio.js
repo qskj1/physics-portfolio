@@ -57,9 +57,9 @@ function renderGallery(){
   $('count').textContent=matches.length;
   $('count').setAttribute('aria-label',tr(matches.length+' projects','عدد المشاريع المعروضة '+matches.length));
   $('gallery').innerHTML=matches.map((p,i)=>`${!q&&field==='all'&&(i===0||i===8)?`<h3 class="groupTitle">${i===0?tr("Featured","مشاريع مختارة"):tr("More projects","مشاريع أخرى")} <bdi>${i===0?"08":String(projects.length-8)}</bdi></h3>`:""}
-    <article class="project" data-id="${p.id}">
+    <article class="project${p.featured?' featured':''}" data-id="${p.id}">
       <div class="thumb"><img loading="eager" decoding="async" src="assets/thumbs/${p.release||p.id}${tr('','-ar')}.webp" width="780" height="488" alt="${p.name} · ${tr('desktop preview','معاينة على الحاسوب')}"></div>
-      <div class="cardText">${tag(p.field)}
+      <div class="cardText">${p.featured?`<span class="badge">${tr('Featured','مختار')}</span>`:''}${tag(p.field)}
         <h3><bdi dir="ltr">${p.name}</bdi></h3>
         <p>${p.summary[language]}</p>
         <div class="cardSkills">${p.skills[language].map(s=>'<span>'+s+'</span>').join('')}</div>
@@ -125,12 +125,13 @@ function openDetail(id,trigger){
 }
 function setFigure(delta=0) {
   figure=(figure+delta+figures.length)%figures.length;
-  $('figure').src='assets/figure-'+figure+'.webp';
+  window.heroWave?.set(figure);
   $('figlabel').innerHTML=`<b>${tr('FIG.','شكل')} 0${figure+1}</b><span>${figures[figure][language]}</span>`;
 }
 function renderLanguage(){
   document.documentElement.lang=tr('en','ar');document.documentElement.dir=tr('ltr','rtl');
-  document.title=tr('PhysPortfolio · Siraj | Interactive scientific software','PhysPortfolio · سراج | برمجيات علمية تفاعلية');
+  document.title=tr('Siraj Qutb — Physics graduate · Interactive scientific software','سراج قطب — خريج فيزياء · برمجيات علمية تفاعلية');
+  document.querySelector('meta[name=description]').content=tr('Siraj Qutb is a physics graduate in Saudi Arabia building interactive scientific software: 38 bilingual projects in measurement, simulation and data analysis.','سراج قطب خريج فيزياء في السعودية يبني برمجيات علمية تفاعلية: ٣٨ مشروعًا ثنائي اللغة في القياس والمحاكاة وتحليل البيانات.');
   all('[data-ar]').forEach(el=>{el.dataset.en??=el.textContent;el.textContent=el.dataset[tr('en','ar')]});
   all('[data-label]').forEach(el=>{el.dataset.enLabel??=el.getAttribute('aria-label');el.setAttribute('aria-label',tr(el.dataset.enLabel,el.dataset.label))});
   $('language').innerHTML=icon('globe')+'<span lang="'+tr('ar','en')+'">'+tr('العربية','English')+'</span>';
@@ -182,6 +183,42 @@ $('language').onclick=()=>{
   spy()
 };
 renderLanguage();spy();window.addEventListener('scroll',spy,{passive:true});
+
+// Hero statistics are computed from the catalog.
+const stats={statProjects:projects.length,statFields:new Set(projects.map(p=>p.field)).size,statLanguages:2};
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+for(const id in stats)$(id).textContent=stats[id];
+function countUp(){
+  const start=performance.now();
+  (function tick(now){
+    const k=Math.min((now-start)/1100,1),e=1-(1-k)**3;
+    for(const id in stats)$(id).textContent=Math.round(stats[id]*e);
+    if(k<1)requestAnimationFrame(tick);
+  })(start);
+}
+if(!still){
+  if(document.documentElement.classList.contains('intro'))window.addEventListener('introend',countUp,{once:true});
+  else countUp();
+}
+
+// Cursor-following highlight on project cards.
+$('gallery').addEventListener('pointermove',e=>{
+  const card=e.target.closest('.project');if(!card)return;
+  const b=card.getBoundingClientRect();
+  card.style.setProperty('--mx',e.clientX-b.left+'px');card.style.setProperty('--my',e.clientY-b.top+'px');
+});
+
+// Reveal sections and cards as they scroll into view.
+if(!still&&'IntersectionObserver' in window){
+  const seen=new IntersectionObserver(entries=>{
+    entries.filter(e=>e.isIntersecting).forEach((e,i)=>{
+      const n=e.target;seen.unobserve(n);
+      n.style.setProperty('--d',Math.min(i,5)*70+'ms');n.classList.add('in');
+      n.addEventListener('transitionend',ev=>{if(ev.target===n)n.classList.remove('reveal','in')});
+    });
+  },{rootMargin:'0px 0px -6% 0px'});
+  all('.sectionTop,#filters,.project,.groupTitle,#future,#skills .wrap>*,#downloads>*,.file').forEach(n=>{n.classList.add('reveal');seen.observe(n)});
+}
 
 // Browsers can treat separate file:// URLs as distinct origins and open the
 // destination instead of saving it. Create a same-origin Blob on demand.
