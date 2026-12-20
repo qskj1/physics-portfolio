@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081521">
+  <title>PhysPortfolio · Siraj | Interactive scientific software</title>
+  <meta name="description" content="Siraj’s physics portfolio. Explore offline scientific software for experiments, simulation, measurement and data analysis.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="portfolio.js"></script>
+</head>
+<body id="overview">
+  <a class="skip" href="#projects" data-ar="انتقل إلى المشاريع">Skip to projects</a>
+  <header>
+    <div class="wrap head">
+      <a class="wordmark" href="#overview" dir="ltr"><img src="assets/mark.svg" width="38" height="38" alt="">Phys<span>Portfolio</span></a>
+      <nav id="nav" aria-label="Main" data-label="التنقّل الرئيسي">
+        <a href="#overview" aria-current="location" data-ar="نبذة عني">Overview</a>
+        <a href="#projects" data-ar="المشاريع">Projects</a>
+        <a href="#skills" data-ar="المهارات">Skills</a>
+        <a href="#downloads" data-ar="التنزيلات">Downloads</a>
+      </nav>
+      <div class="utilities">
+        <button id="language"><i data-icon="globe"></i><span lang="ar">العربية</span></button>
+        <button id="menu" aria-label="Menu" data-label="القائمة" aria-controls="nav" aria-expanded="false"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="intro">
+      <div class="wrap heroInner">
+        <div class="lead">
+          <div class="status"><span class="dot"></span><span data-ar="أبحث عن فرصة في مجال الفيزياء">Open to physics roles</span><span class="bar"></span><i data-icon="pin"></i><span data-ar="السعودية">Saudi Arabia</span></div>
+          <h1 id="intro"><span data-ar="مرحبًا، أنا ">Hi, I’m </span><em data-ar="سراج">Siraj</em>.</h1>
+          <p data-ar="خريج فيزياء أطوّر برمجيات علمية تفاعلية. استكشف ٣٨ مشروعًا باللغتين العربية والإنجليزية في القياس والمحاكاة وتحليل البيانات.">I’m a physics graduate building interactive scientific software. Explore 38 bilingual projects in measurement, simulation and data analysis.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects"><span data-ar="استكشف المشاريع">Explore projects</span><i data-icon="down"></i></a>
+            <a class="btn secondary" id="pdf" href="downloads/Siraj-Portfolio-EN.pdf" download><i data-icon="download"></i><span data-ar="ملف الأعمال">Portfolio PDF</span></a>
+          </div>
+        </div>
+        <figure class="plot">
+          <div class="mesh"><img id="figure" src="assets/figure-0.webp" width="1700" height="960" fetchpriority="high" alt=""></div>
+          <figcaption>
+            <button id="previous" aria-label="Previous figure" data-label="الشكل السابق"><i class="flip" data-icon="left"></i></button>
+            <span aria-live="polite" id="figlabel"></span>
+            <button id="next" aria-label="Next figure" data-label="الشكل التالي"><i class="flip" data-icon="right"></i></button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="projects" class="wrap section">
+      <div class="sectionTop">
+        <h2><span data-ar="المشاريع">Projects</span><span id="count" aria-live="polite"></span></h2>
+        <div class="tools">
+          <label class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Search projects" data-label="البحث في المشاريع" placeholder="Search projects…" autocomplete="off" dir="auto"></label>
+          <div class="view"><button id="gridBtn" aria-label="Grid view" data-label="عرض شبكي" aria-pressed="true"><i data-icon="grid"></i></button><button id="listBtn" aria-label="List view" data-label="عرض قائمة" aria-pressed="false"><i data-icon="list"></i></button></div>
+        </div>
+      </div>
+      <div id="filters" role="group" aria-label="Filter by field" data-label="تصفية حسب المجال"></div>
+      <div id="gallery"></div>
+      <div id="empty" hidden>
+        <h3 data-ar="لا توجد مشاريع مطابقة">No matching projects</h3>
+        <button id="reset" class="btn primary" data-ar="عرض كل المشاريع">Show all projects</button>
+      </div>
+      <div id="future" hidden></div>
+    </section>
+    <section id="skills" class="section">
+      <div class="wrap">
+        <h2 data-ar="مصفوفة المهارات">Skills matrix</h2>
+        <p class="sub" data-ar="اختر مهارة لعرض مثال عليها من مشاريعي.">Select a skill to see the project that demonstrates it.</p>
+        <div id="matrix"></div>
+      </div>
+    </section>
+    <section id="downloads" class="section wrap">
+      <h2 data-ar="التنزيلات">Downloads</h2>
+      <p class="sub" data-ar="ملف أعمال لإرفاقه بالسيرة الذاتية وصور للمشاركة على لينكدإن.">A short portfolio for my CV and artwork for LinkedIn.</p>
+      <div id="files"></div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot"><a class="wordmark" href="#overview" dir="ltr"><img src="assets/mark.svg" alt="" width="32" height="32">Phys<span>Portfolio</span></a>
+      <span data-ar="سراج · خريج فيزياء · السعودية">Siraj · Physics graduate · Saudi Arabia</span>
+      <a class="back" href="#overview"><span data-ar="العودة للأعلى">Back to top</span><i data-icon="up"></i></a>
+    </div>
+  </footer>
+  <dialog id="detail" aria-labelledby="projectName">
+    <div class="dialogHead"><div><div id="category"></div><h2 id="projectName" tabindex="-1" dir="ltr"></h2></div>
+      <button id="closeDetail" aria-label="Close" data-label="إغلاق"><i data-icon="close"></i></button>
+    </div>
+    <div class="dialogBody">
+      <div class="preview">
+        <div class="previewTools">
+          <button id="desktopShot" aria-pressed="true"><i data-icon="desktop"></i><span data-ar="الحاسوب">Desktop</span></button>
+          <button id="mobileShot" aria-pressed="false"><i data-icon="phone"></i><span data-ar="الجوال">Mobile</span></button>
+          <a id="full" aria-label="Full size in new tab" data-label="عرض بالحجم الكامل في علامة تبويب جديدة" target="_blank" rel="noopener"><i data-icon="expand"></i></a>
+        </div>
+        <div class="stage"><img id="shot" alt=""></div>
+      </div>
+      <div class="description">
+        <p id="summary"></p><p id="scope"></p>
+        <h3 data-ar="المهارات المستخدمة">Key skills</h3>
+        <ul id="keySkills"></ul>
+        <div class="dialogActions">
+          <a id="launch" class="btn primary" rel="noopener" target="_blank"><span data-ar="افتح التطبيق">Open app</span><i data-icon="launch" class="flip"></i></a>
+          <a id="projectPost" class="btn outline" download><i data-icon="download"></i><span data-ar="صورة للمشاركة">Share image</span></a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <noscript>This offline portfolio requires JavaScript. يتطلب معرض الأعمال تفعيل جافاسكربت.</noscript>
+</body>
+</html>
