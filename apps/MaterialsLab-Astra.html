@@ -619,4 +619,9 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </script>
-</body></html>
+<script>(()=>{const want=new URLSearchParams(location.search).get('lang');if(want!=='ar'&&want!=='en')return;
+let clicks=0,wait=0,ticks=0;const timer=setInterval(()=>{
+if((document.documentElement.lang||'en').slice(0,2)===want){if(++wait>8)clearInterval(timer);return}
+const b=document.querySelector('#lang,#local,#language,[data-act=lang],[data-act=language],[data-do=lang],[data-do=language],[data-action=lang]');
+if(++ticks>200||clicks>3)return clearInterval(timer);
+if(b&&document.readyState==='complete'&&ticks%8===1){clicks++;wait=0;b.click()}},100)})();</script></body></html>

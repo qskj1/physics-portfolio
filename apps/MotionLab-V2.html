@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#f4f6f9" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-Snn2u/sc8ErvEsczq9s+0+ANIPkJJqNDb24niXLgn5Y=' 'sha256-4TAZTBKKr9VVJeLUP5Q26iZ4B4Cx/q1F6sWe3QkhIaU=' 'sha256-eQ3alOGVW274irrk6YPWfXn5dygZQvR6Ey9omKgCm/Y=' 'sha256-2I0aMpbhtBfhXQdTdq8wqZ0xtKM1hZbSnYevxpnmdYM=' 'sha256-HHhxX91bF6Da2yaBEr4H5wrA7WbbYcQWnVIwc0dkh9M=' 'sha256-ddJSjowYFAEjZ+8cujq2Jfb6nVSN2WArwEnlLkQeLSE=' 'sha256-q0rr/feFsocWuxNuB2vlBe7J1sdeoW+lSUKgXDL1UrQ=' 'sha256-doOhLvP5NqDm7x2Y+XE3rCEUgvMbKjoI9BLcspNTDWk=' 'sha256-dKfMSvQI0CxqN+JxdTrswc2auNtgIUKKMyDIhm6QFpo=' 'sha256-IXQrSQr8AWERq5Q0J5RwGhtVtE/W5rR+VoQyAVluSA0=' 'sha256-EZbWhzC0DIv2rXrW+jsoHMwWI46/qm1ulIhC9hGSTBk='; img-src data: blob:; font-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-k2Svt42JK3knGnRD+1QYvpfy9xYvXzfNyJ8sNf/Gcrc=' 'sha256-Snn2u/sc8ErvEsczq9s+0+ANIPkJJqNDb24niXLgn5Y=' 'sha256-4TAZTBKKr9VVJeLUP5Q26iZ4B4Cx/q1F6sWe3QkhIaU=' 'sha256-eQ3alOGVW274irrk6YPWfXn5dygZQvR6Ey9omKgCm/Y=' 'sha256-2I0aMpbhtBfhXQdTdq8wqZ0xtKM1hZbSnYevxpnmdYM=' 'sha256-HHhxX91bF6Da2yaBEr4H5wrA7WbbYcQWnVIwc0dkh9M=' 'sha256-ddJSjowYFAEjZ+8cujq2Jfb6nVSN2WArwEnlLkQeLSE=' 'sha256-q0rr/feFsocWuxNuB2vlBe7J1sdeoW+lSUKgXDL1UrQ=' 'sha256-doOhLvP5NqDm7x2Y+XE3rCEUgvMbKjoI9BLcspNTDWk=' 'sha256-dKfMSvQI0CxqN+JxdTrswc2auNtgIUKKMyDIhm6QFpo=' 'sha256-IXQrSQr8AWERq5Q0J5RwGhtVtE/W5rR+VoQyAVluSA0=' 'sha256-EZbWhzC0DIv2rXrW+jsoHMwWI46/qm1ulIhC9hGSTBk='; img-src data: blob:; font-src data:; media-src blob: data:; connect-src 'none'; base-uri 'none'">
     <title>MotionLab · Video Physics Analyzer · V2</title>
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NCA0MCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTMgMzJDMTIgMSAyNiAyIDM2IDI0IiBzdHJva2U9IiMwODk3ODkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSI0LjgiLz48cGF0aCBkPSJNMTIgMzJRMjAgMTEgMjkgMzIiIHN0cm9rZT0iIzE0MmM0MCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjQuOCIvPjxjaXJjbGUgY3g9IjM4LjUiIGN5PSIzMS43IiByPSI0LjQiIGZpbGw9IiNmYjg4M2UiLz48L3N2Zz4K" />
     <style>@font-face {
@@ -7577,5 +7577,10 @@ mq.addEventListener('change',e=>{paused=e.matches;setMotion()})
 document.addEventListener('visibilitychange',setMotion)
 
 })();</script>
-</body>
+<script>(()=>{const want=new URLSearchParams(location.search).get('lang');if(want!=='ar'&&want!=='en')return;
+let clicks=0,wait=0,ticks=0;const timer=setInterval(()=>{
+if((document.documentElement.lang||'en').slice(0,2)===want){if(++wait>8)clearInterval(timer);return}
+const b=document.querySelector('#lang,#local,#language,[data-act=lang],[data-act=language],[data-do=lang],[data-do=language],[data-action=lang]');
+if(++ticks>200||clicks>3)return clearInterval(timer);
+if(b&&document.readyState==='complete'&&ticks%8===1){clicks++;wait=0;b.click()}},100)})();</script></body>
 </html>

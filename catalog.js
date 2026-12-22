@@ -930,7 +930,7 @@ const projects = [
     "id": "MicroscopyLab",
     "release": "MicroscopyLab-V2",
     "src": "apps/MicroscopyLab-V2.html",
-    "name": "MicroscopyLab V2",
+    "name": "MicroscopyLab",
     "featured": false,
     "field": "optics",
     "summary": [
