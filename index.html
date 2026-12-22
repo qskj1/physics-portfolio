@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#081521">
+  <meta name="theme-color" content="#050d16">
   <title>Siraj Qutb — Physics graduate · Interactive scientific software</title>
   <meta name="description" content="Siraj Qutb is a physics graduate in Saudi Arabia building interactive scientific software: 38 bilingual projects in measurement, simulation and data analysis.">
   <link rel="canonical" href="https://qskj1.github.io/physics-portfolio/">
@@ -22,9 +22,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <script>try{if(!sessionStorage.getItem('physIntro')){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},7500)}}catch(e){}</script>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="styles.css?v=6">
-  <script defer src="catalog.js?v=6"></script>
-  <script defer src="portfolio.js?v=6"></script>
+  <link rel="stylesheet" href="styles.css?v=7">
+  <script defer src="catalog.js?v=7"></script>
+  <script defer src="portfolio.js?v=7"></script>
   <script defer src="wave.js?v=5"></script>
   <script defer src="intro.js?v=5"></script>
 </head>
@@ -61,6 +61,7 @@
             <a class="btn secondary" href="#contact"><i data-icon="mail"></i><span data-ar="تواصل معي">Contact me</span></a>
           </div>
         </div>
+        <div id="stack" role="group" aria-label="Featured apps" data-label="تطبيقات مختارة"></div>
       </div>
       <div class="wrap heroBase">
         <div class="stats">
@@ -69,13 +70,14 @@
           <div><strong id="statLanguages"></strong><span data-ar="لغتان: العربية والإنجليزية">Languages: English and Arabic</span></div>
         </div>
         <div class="figctl">
-          <button id="previous" aria-label="Previous figure" data-label="الشكل السابق"><i class="flip" data-icon="left"></i></button>
-          <span aria-live="polite" id="figlabel"></span>
-          <button id="next" aria-label="Next figure" data-label="الشكل التالي"><i class="flip" data-icon="right"></i></button>
+          <button id="previous" aria-label="Previous app" data-label="التطبيق السابق"><i class="flip" data-icon="left"></i></button>
+          <span id="figlabel"></span>
+          <button id="next" aria-label="Next app" data-label="التطبيق التالي"><i class="flip" data-icon="right"></i></button>
+          <button id="cycle"></button>
         </div>
       </div>
     </section>
-    <section id="about" class="section">
+    <section id="about" class="section ruled">
       <div class="wrap">
         <h2 data-ar="نبذة عني">About me</h2>
         <div class="aboutText">
@@ -84,38 +86,44 @@
         </div>
       </div>
     </section>
-    <section id="projects" class="wrap section">
-      <div class="sectionTop">
-        <h2><span data-ar="المشاريع">Projects</span><span id="count" aria-live="polite"></span></h2>
-        <div class="tools">
-          <label class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Search projects" data-label="البحث في المشاريع" placeholder="Search projects…" autocomplete="off" dir="auto"></label>
-          <div class="view"><button id="gridBtn" aria-label="Grid view" data-label="عرض شبكي" aria-pressed="true"><i data-icon="grid"></i></button><button id="listBtn" aria-label="List view" data-label="عرض قائمة" aria-pressed="false"><i data-icon="list"></i></button></div>
+    <section id="projects" class="section ruled">
+      <div class="wrap">
+        <h2 data-ar="مشاريع مختارة">Featured projects</h2>
+        <div id="featured"></div>
+        <div id="archive">
+          <div class="sectionTop">
+            <h2><span data-ar="كل المشاريع">All projects</span><span id="count" aria-live="polite"></span></h2>
+            <div class="tools">
+              <label class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Search projects" data-label="البحث في المشاريع" placeholder="Search projects…" autocomplete="off" dir="auto"></label>
+              <div class="view"><button id="gridBtn" aria-label="Grid view" data-label="عرض شبكي" aria-pressed="true"><i data-icon="grid"></i></button><button id="listBtn" aria-label="List view" data-label="عرض قائمة" aria-pressed="false"><i data-icon="list"></i></button></div>
+            </div>
+          </div>
+          <div id="filters" role="group" aria-label="Filter by field" data-label="تصفية حسب المجال"></div>
+          <div id="gallery" hidden></div>
+          <div id="empty" hidden>
+            <h3 data-ar="لا توجد مشاريع مطابقة">No matching projects</h3>
+            <button id="reset" class="btn secondary" data-ar="عرض كل المشاريع">Show all projects</button>
+          </div>
+          <div class="more38"><button id="toggleAll" class="btn primary" aria-expanded="false" aria-controls="gallery"></button></div>
         </div>
       </div>
-      <div id="filters" role="group" aria-label="Filter by field" data-label="تصفية حسب المجال"></div>
-      <div id="gallery"></div>
-      <div id="empty" hidden>
-        <h3 data-ar="لا توجد مشاريع مطابقة">No matching projects</h3>
-        <button id="reset" class="btn primary" data-ar="عرض كل المشاريع">Show all projects</button>
-      </div>
-      <div id="future" hidden></div>
     </section>
-    <section id="skills" class="section">
+    <section id="skills" class="section ruled">
       <div class="wrap">
         <h2 data-ar="مصفوفة المهارات">Skills matrix</h2>
         <p class="sub" data-ar="اختر مهارة لعرض مثال عليها من مشاريعي.">Select a skill to see the project that demonstrates it.</p>
         <div id="matrix"></div>
       </div>
     </section>
-    <section id="downloads" class="section wrap">
+    <section id="downloads" class="section ruled"><div class="wrap">
       <h2 data-ar="التنزيلات">Downloads</h2>
       <p class="sub" data-ar="ملف أعمال لإرفاقه بالسيرة الذاتية وصور للمشاركة على لينكدإن.">A short portfolio for my CV and artwork for LinkedIn.</p>
       <div id="files"></div>
-    </section>
-    <section id="contact" class="section">
+    </div></section>
+    <section id="contact" class="section ruled">
       <div class="wrap">
         <h2 data-ar="التواصل">Contact</h2>
-        <p class="sub" data-ar="أبحث عن فرصة في المعايرة أو الجودة أو المختبرات في السعودية.">I am looking for a calibration, quality or lab role in Saudi Arabia.</p>
+        <p class="call" data-ar="أبحث عن فرصة في المعايرة أو الجودة أو المختبرات في السعودية.">I am looking for a calibration, quality or lab role in Saudi Arabia.</p>
         <!-- Contact links: each address appears only here. -->
         <div class="contactLinks">
           <a class="btn primary" href="mailto:sragqutp@gmail.com"><i data-icon="mail"></i><bdi dir="ltr">sragqutp@gmail.com</bdi></a>

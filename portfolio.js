@@ -19,7 +19,8 @@ const icons = {
   earth:'<circle cx="12" cy="12" r="8"/><path d="M4 13C-4 22 8 19 15 14S26 3 18 6"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
   linkedin:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.5c0-4 5-4 5 0V17"/>',
-  data:'M3 3v18h18M8 16v-5m5 5V6m5 10V9',check:'M4 12l5 5 11-11'
+  data:'M3 3v18h18M8 16v-5m5 5V6m5 10V9',check:'M4 12l5 5 11-11',
+  pause:'M9 5v14M15 5v14',play:'M8 5v14l11-7z'
 };
 function icon(name,cls='') {
   const drawing=icons[name];
@@ -31,7 +32,6 @@ const fields={
   medical:['Nuclear & life sciences','الفيزياء النووية والحيوية'],optics:['Optics & waves','البصريات والموجات'],
   earth:['Earth & space','الأرض والفضاء']
 };
-const figures=[['Wave interference','تداخل الموجات'],['Radial waves','موجات دائرية'],['Standing wave','موجة واقفة']];
 // Each entry is [project id, index into that project's skills].
 const skillRows={
   data:[['Miqyas',1],['QualityScope',0],['DataPhys',1]],
@@ -41,14 +41,15 @@ const skillRows={
   optics:[['MicroscopyLab',0],['OptiBench',1],['AcoustiLab',0]],
   earth:[['GeoMag',0],['Seismo',2],['ClimateLab',2]]
 };
-// Display order: the first eight form the Featured group and lead with calibration, uncertainty
-// and quality work. The rest go visually striking first. Same-field projects are never back to
-// back in Featured. The same order holds inside every field filter; unlisted projects go last.
-const showcase=["Miqyas","MaterialsLab","QualityScope","RadSafe","DataPhys","MicroscopyLab","HydroLab","LaserLab","Genesis","NuclearPower","ClimateLab","AutoPhys","Project-Infinity","AcceleratorLab","PetroPhys","WaveLab","GeoMag","SemiFab","CoolTech","SpaceLab","BioPhys","FluidLab","Spectra","AtmoLab","CryoLab","Seismo","GridSim","MedPhys","Madar","ThermoScan","AstroSky","ElectroLab","NanoLab","OptiBench","MotionLab","AcoustiLab","SensorLab","DesalLab"];
+// Display order. The first FEATURED projects are shown large and in the hero; they alternate
+// striking visuals with calibration and quality work. The rest are mixed by field and look.
+// The same order holds inside every field filter; unlisted projects go last.
+const FEATURED=8;
+const showcase=["LaserLab","Miqyas","Genesis","QualityScope","HydroLab","MicroscopyLab","RadSafe","MaterialsLab","DataPhys","AutoPhys","SensorLab","NuclearPower","Project-Infinity","SemiFab","ClimateLab","PetroPhys","AcceleratorLab","Spectra","SpaceLab","CoolTech","WaveLab","GeoMag","CryoLab","FluidLab","Seismo","BioPhys","AtmoLab","OptiBench","AstroSky","GridSim","MotionLab","Madar","MedPhys","NanoLab","ElectroLab","AcoustiLab","DesalLab","ThermoScan"];
 const place=p=>{const i=showcase.indexOf(p.id);return i<0?showcase.length:i};
 projects.sort((a,b)=>place(a)-place(b));
-projects.forEach((p,i)=>p.featured=i<8);
-let language=0, field='all', figure=0, current, origin;
+projects.forEach((p,i)=>p.featured=i<FEATURED);
+let language=0, field='all', figure=0, open=false, playing=false, current, origin;
 try {language=Number(localStorage.getItem('physPortfolio.language')==='ar')} catch {}
 const tr=(en,ar)=>language?ar:en;
 const findProject=id=>projects.find(p=>p.id===id);
@@ -59,6 +60,29 @@ const clean=value=>value.normalize('NFKD').toLowerCase().replace(/[\u0640\u064b-
 
 // Every app reads ?lang= and opens in the language chosen here.
 const catalogLink=p=>p.src+'?lang='+tr('en','ar');
+const shotOf=(p,suffix='')=>'shots/'+(p.release||p.id)+tr('','-ar')+suffix+'.webp';
+const thumbOf=p=>'assets/thumbs/'+(p.release||p.id)+tr('','-ar')+'.webp';
+const twoSizes=p=>`src="${thumbOf(p)}" srcset="${thumbOf(p)} 780w, ${shotOf(p)} 1440w"`;
+const actions=p=>`<div class="cardActions">
+          <button class="details" aria-label="${tr('View details for ','عرض تفاصيل ')+p.name}">${tr('View details','عرض التفاصيل')}${icon('right','flip')}</button>
+          <a class="direct" target="_blank" rel="noopener" href="${catalogLink(p)}" aria-label="${tr('Open app in a new tab, ','افتح التطبيق في علامة تبويب جديدة، ')+p.name}">${tr('Open app','افتح التطبيق')}${icon('launch','flip')}</a>
+        </div>`;
+const number=i=>String(i+1).padStart(2,'0');
+function renderFeatured(){
+  $('featured').innerHTML=projects.slice(0,FEATURED).map((p,i)=>`<article class="feature ${p.field}" data-id="${p.id}">
+      <div class="visual">
+        <div class="frame"><div class="frameBar" aria-hidden="true"><b>${tr('FIG.','شكل')} ${number(i)}</b><span></span></div>
+          <img loading="lazy" decoding="async" ${twoSizes(p)} sizes="(max-width:900px) 94vw, 800px" width="1440" height="900" alt="${p.name} · ${tr('desktop preview','معاينة على الحاسوب')}"></div>
+        <img class="phone" loading="lazy" decoding="async" src="${shotOf(p,'-mobile')}" width="390" height="844" alt="">
+      </div>
+      <div class="featureText"><span class="number" aria-hidden="true">${number(i)}</span>${tag(p.field)}
+        <h3><bdi dir="ltr">${p.name}</bdi></h3>
+        <p>${p.summary[language]}</p>
+        <div class="cardSkills">${p.skills[language].map(s=>'<span>'+s+'</span>').join('')}</div>
+        ${actions(p)}
+      </div>
+    </article>`).join('');
+}
 function renderGallery(){
   const q=clean($('search').value);
   const byName=projects.find(p=>clean(p.name)===q||clean(p.id)===q||clean(p.release||'')===q&&q);
@@ -66,31 +90,24 @@ function renderGallery(){
     (!q || (byName?p===byName:clean([p.name,...p.summary,...(p.note||[]),...p.skills.flat(),...fields[p.field]].join(' ')).includes(q))));
   $('count').textContent=matches.length;
   $('count').setAttribute('aria-label',tr(matches.length+' projects','عدد المشاريع المعروضة '+matches.length));
-  $('gallery').innerHTML=matches.map((p,i)=>`${!q&&field==='all'&&(i===0||i===8)?`<h3 class="groupTitle">${i===0?tr("Featured","مشاريع مختارة"):tr("More projects","مشاريع أخرى")} <bdi>${i===0?"08":String(projects.length-8)}</bdi></h3>`:""}
-    <article class="project${p.featured?' featured':''}" data-id="${p.id}">
-      <div class="thumb"><img loading="${i<3?'eager':'lazy'}" decoding="async" src="assets/thumbs/${p.release||p.id}${tr('','-ar')}.webp" width="780" height="488" alt="${p.name} · ${tr('desktop preview','معاينة على الحاسوب')}"></div>
-      <div class="cardText">${p.featured?`<span class="badge">${tr('Featured','مختار')}</span>`:''}${tag(p.field)}
+  $('gallery').hidden=!open;
+  $('empty').hidden=!open||!!matches.length;
+  $('toggleAll').setAttribute('aria-expanded',String(open));
+  $('toggleAll').innerHTML='<span>'+(open?tr('Show fewer','عرض أقل'):tr(`See all ${projects.length} projects`,`عرض كل المشاريع (${projects.length})`))+'</span>'+icon(open?'up':'down');
+  $('gallery').innerHTML=!open?'':matches.map(p=>`<article class="project" data-id="${p.id}">
+      <div class="thumb"><img loading="lazy" decoding="async" src="${thumbOf(p)}" width="780" height="488" alt="${p.name} · ${tr('desktop preview','معاينة على الحاسوب')}"></div>
+      <div class="cardText">${tag(p.field)}
         <h3><bdi dir="ltr">${p.name}</bdi></h3>
         <p>${p.summary[language]}</p>
-        <div class="cardSkills">${p.skills[language].map(s=>'<span>'+s+'</span>').join('')}</div>
-        <div class="cardActions">
-          <button class="details" aria-label="${tr('View details for ','عرض تفاصيل ')+p.name}">${tr('View details','عرض التفاصيل')}${icon('right','flip')}</button>
-          <a class="direct" target="_blank" rel="noopener" href="${catalogLink(p)}" title="${tr('Open app','افتح التطبيق')}" aria-label="${tr('Open app in a new tab, ','افتح التطبيق في علامة تبويب جديدة، ')+p.name}">${tr('Open app','افتح التطبيق')}${icon('launch','flip')}</a>
-        </div>
+        ${actions(p)}
       </div>
     </article>`).join('');
-  for(const im of all('#gallery .thumb img')){
-    im.addEventListener('error',()=>{im.src=im.getAttribute('src').replace('assets/thumbs/','shots/')},{once:true})
-  }
-  $('empty').hidden=!!matches.length;
-  $('future').hidden=!upcoming.length||!!q||field!=='all';
-  $('future').innerHTML='<span>'+tr('Coming soon','قريبًا')+'</span>'+upcoming.map(name=>'<bdi dir="ltr">'+name+'</bdi>').join('');
 }
 function renderFields(){
   $('filters').innerHTML=Object.keys(fields).map(k=>`<button data-field="${k}" aria-pressed="${field===k}">${k==='all'?'':icon(k)}${fields[k][language]}</button>`).join('');
 }
 function selectField(key){
-  field=key;
+  field=key;open=open||key!=='all';
   all('#filters button').forEach(b=>setPressed(b,b.dataset.field===field));
   renderGallery();
 }
@@ -114,7 +131,7 @@ function renderFiles(){
     </div></article>`).join('');
 }
 function showShot(mobile) {
-  const src='shots/'+(current.release||current.id)+tr('','-ar')+(mobile?'-mobile':'')+'.webp';
+  const src=shotOf(current,mobile?'-mobile':'');
   setPressed($('desktopShot'),!mobile);setPressed($('mobileShot'),mobile);
   $('shot').src=src;$('full').href=src;
   $('shot').alt=current.name+' · '+(mobile?tr('mobile screenshot','لقطة شاشة الجوال'):tr('desktop screenshot','لقطة شاشة الحاسوب'));
@@ -133,10 +150,28 @@ function openDetail(id,trigger){
   $('detail').scrollTop=0;
   $('projectName').focus({preventScroll:true});
 }
+// Hero stack: the front card is figure 0..FEATURED-1, with the next two behind it.
+function renderStack(){
+  $('stack').innerHTML=projects.slice(0,FEATURED).map(p=>`<button class="sheet ${p.field}" data-ref="${p.id}" aria-label="${tr('View details for ','عرض تفاصيل ')+p.name}"><img decoding="async" width="1440" height="900" alt=""></button>`).join('');
+}
 function setFigure(delta=0) {
-  figure=(figure+delta+figures.length)%figures.length;
-  window.heroWave?.set(figure);
-  $('figlabel').innerHTML=`<b>${tr('FIG.','شكل')} 0${figure+1}</b><span>${figures[figure][language]}</span>`;
+  figure=(figure+delta+FEATURED)%FEATURED;
+  all('.sheet').forEach((sheet,i)=>{
+    const depth=(i-figure+FEATURED)%FEATURED,p=projects[i],im=sheet.firstChild;
+    sheet.dataset.depth=depth<3?depth:depth===FEATURED-1?'gone':'wait';
+    sheet.tabIndex=depth?-1:0;
+    if(depth)sheet.setAttribute('aria-hidden','true');else sheet.removeAttribute('aria-hidden');
+    // Only the visible cards, and the one coming next, are downloaded.
+    if(depth<4&&!im.src){im.sizes='(max-width:900px) 88vw, 620px';im.srcset=`${thumbOf(p)} 780w, ${shotOf(p)} 1440w`;im.src=thumbOf(p)}
+  });
+  $('figlabel').innerHTML=`<b>${tr('FIG.','شكل')} ${number(figure)}</b><bdi dir="ltr">${projects[figure].name}</bdi>`;
+}
+let timer=0;
+function setPlaying(on){
+  playing=on;clearInterval(timer);
+  if(on)timer=setInterval(()=>{if(!document.hidden&&scrollY<innerHeight&&!$('stack').matches(':hover,:focus-within')&&!document.documentElement.classList.contains('intro'))setFigure(1)},4200);
+  $('cycle').innerHTML=icon(on?'pause':'play');
+  $('cycle').setAttribute('aria-label',on?tr('Pause the slideshow','إيقاف العرض'):tr('Play the slideshow','تشغيل العرض'));
 }
 function renderLanguage(){
   document.documentElement.lang=tr('en','ar');document.documentElement.dir=tr('ltr','rtl');
@@ -147,13 +182,13 @@ function renderLanguage(){
   $('language').innerHTML=icon('globe')+'<span lang="'+tr('ar','en')+'">'+tr('العربية','English')+'</span>';
   $('pdf').href='downloads/Siraj-Portfolio-'+tr('EN','AR')+'.pdf';
   $('search').placeholder=tr('Search projects…','ابحث في المشاريع…');
-  renderFields();renderGallery();renderMatrix();renderFiles();setFigure();
+  renderFields();renderFeatured();renderGallery();renderMatrix();renderFiles();renderStack();setFigure();setPlaying(playing);
 }
-$('gallery').addEventListener('click',e=>{
+$('projects').addEventListener('click',e=>{
   const trigger=e.target.closest('.details');
   if(trigger)openDetail(trigger.closest('[data-id]').dataset.id,trigger);
 });
-$('matrix').addEventListener('click',e=>{
+for(const id of ['matrix','stack'])$(id).addEventListener('click',e=>{
   const trigger=e.target.closest('[data-ref]');if(trigger)openDetail(trigger.dataset.ref,trigger);
 });
 $('desktopShot').onclick=()=>showShot(false);$('mobileShot').onclick=()=>showShot(true);
@@ -164,13 +199,21 @@ $('detail').onclick=e=>{if(e.target===$('detail')){
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close();
 }};
 $('filters').onclick=e=>{const b=e.target.closest('button');if(b)selectField(b.dataset.field)};
-$('search').oninput=renderGallery;
+$('search').oninput=()=>{open=open||!!$('search').value.trim();renderGallery()};
+$('toggleAll').onclick=()=>{
+  open=!open;
+  if(!open){$('search').value='';selectField('all');$('archive').scrollIntoView({block:'start'})}
+  else renderGallery();
+};
 $('reset').onclick=()=>{$('search').value='';selectField('all');$('search').focus()};
 function view(list){
   $('gallery').classList.toggle('list',list);setPressed($('listBtn'),list);setPressed($('gridBtn'),!list)
 }
 $('gridBtn').onclick=()=>view(false);$('listBtn').onclick=()=>view(true);
-$('previous').onclick=()=>setFigure(-1);$('next').onclick=()=>setFigure(1);
+// Stepping by hand stops the slideshow and changes the wave behind it.
+const step=delta=>{setPlaying(false);setFigure(delta);window.heroWave?.set(figure%3)};
+$('previous').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('cycle').onclick=()=>setPlaying(!playing);
 function menu(on){
   $('nav').classList.toggle('open',on);$('menu').setAttribute('aria-expanded',String(on));$('menu').innerHTML=icon(on?'close':'menu');
 }
@@ -183,12 +226,12 @@ function spy(){
   pages.forEach(a=>a===active?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
 }
 $('language').onclick=()=>{
-  const visible=all('.project').find(n=>n.getBoundingClientRect().bottom>90&&n.getBoundingClientRect().top<130)||all('main section').find(n=>n.getBoundingClientRect().bottom>90);
-  const top=visible?.getBoundingClientRect().top, id=visible?.dataset.id;
+  const cards='.feature,.project',visible=all(cards).find(n=>n.getBoundingClientRect().bottom>90&&n.getBoundingClientRect().top<130)||all('main section').find(n=>n.getBoundingClientRect().bottom>90);
+  const top=visible?.getBoundingClientRect().top, index=all(cards).indexOf(visible);
   language=1-language;
   try{localStorage.setItem('physPortfolio.language',tr('en','ar'))}catch{}
   renderLanguage();
-  const ref=id?document.querySelector('[data-id="'+id+'"]'):visible;
+  const ref=index<0?visible:all(cards)[index];
   if(ref&&scrollY>40)window.scrollBy({top:ref.getBoundingClientRect().top-top,behavior:'instant'});
   spy()
 };
@@ -207,16 +250,27 @@ function countUp(){
   })(start);
 }
 if(!still){
+  setPlaying(true);
   if(document.documentElement.classList.contains('intro'))window.addEventListener('introend',countUp,{once:true});
   else countUp();
 }
 
-// Cursor-following highlight on project cards.
-$('gallery').addEventListener('pointermove',e=>{
-  const card=e.target.closest('.project');if(!card)return;
-  const b=card.getBoundingClientRect();
-  card.style.setProperty('--mx',e.clientX-b.left+'px');card.style.setProperty('--my',e.clientY-b.top+'px');
-});
+// Light that follows the cursor, and featured screenshots that turn slightly towards it.
+if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  let queued=false,event;
+  addEventListener('pointermove',e=>{
+    event=e;if(queued)return;queued=true;
+    requestAnimationFrame(()=>{
+      queued=false;
+      const root=document.documentElement.style;
+      root.setProperty('--px',event.clientX+'px');root.setProperty('--py',event.clientY+'px');
+      const card=event.target.closest?.('.feature,.project,.file');if(!card)return;
+      const b=card.getBoundingClientRect(),x=event.clientX-b.left,y=event.clientY-b.top;
+      card.style.setProperty('--mx',x+'px');card.style.setProperty('--my',y+'px');
+      card.style.setProperty('--ry',((x/b.width-.5)*7).toFixed(2)+'deg');card.style.setProperty('--rx',((.5-y/b.height)*5).toFixed(2)+'deg');
+    });
+  },{passive:true});
+}
 
 // Reveal sections and cards as they scroll into view.
 if(!still&&'IntersectionObserver' in window){
@@ -227,7 +281,7 @@ if(!still&&'IntersectionObserver' in window){
       n.addEventListener('transitionend',ev=>{if(ev.target===n)n.classList.remove('reveal','in')});
     });
   },{rootMargin:'0px 0px -6% 0px'});
-  all('#about .wrap>*,.sectionTop,#filters,.project,.groupTitle,#future,#skills .wrap>*,#downloads>*,.file,#contact .wrap>*').forEach(n=>{n.classList.add('reveal');seen.observe(n)});
+  all('#about .wrap>*,#projects h2,.feature,#filters,.more38,#skills .wrap>*,#downloads .wrap>*,#contact .wrap>*').forEach(n=>{n.classList.add('reveal');seen.observe(n)});
 }
 
 // Browsers can treat separate file:// URLs as distinct origins and open the
