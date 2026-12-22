@@ -177,8 +177,8 @@ function setPlaying(on){
 }
 function renderLanguage(){
   document.documentElement.lang=tr('en','ar');document.documentElement.dir=tr('ltr','rtl');
-  document.title=tr('Siraj Qutb — Physics graduate · Interactive scientific software','سراج قطب — خريج فيزياء · برمجيات علمية تفاعلية');
-  document.querySelector('meta[name=description]').content=tr('Siraj Qutb is a physics graduate in Saudi Arabia building interactive scientific software: 38 bilingual projects in measurement, simulation and data analysis.','سراج قطب خريج فيزياء في السعودية يبني برمجيات علمية تفاعلية: ٣٨ مشروعًا ثنائي اللغة في القياس والمحاكاة وتحليل البيانات.');
+  document.title=tr('Siraj Qutb · Physics graduate for calibration, quality and lab work','سراج قطب · خريج فيزياء للمعايرة والجودة والمختبرات');
+  document.querySelector('meta[name=description]').content=tr('Siraj Qutb is a physics graduate in Saudi Arabia looking for calibration, quality or lab work. 38 interactive projects in measurement, simulation and data analysis, in English and Arabic.','سراج قطب خريج فيزياء في السعودية يبحث عن عمل في المعايرة أو الجودة أو المختبرات. 38 مشروعًا تفاعليًا في القياس والمحاكاة وتحليل البيانات، بالعربية والإنجليزية.');
   all('[data-ar]').forEach(el=>{el.dataset.en??=el.textContent;el.textContent=el.dataset[tr('en','ar')]});
   all('[data-label]').forEach(el=>{el.dataset.enLabel??=el.getAttribute('aria-label');el.setAttribute('aria-label',tr(el.dataset.enLabel,el.dataset.label))});
   $('language').innerHTML=icon('globe')+'<span lang="'+tr('ar','en')+'">'+tr('العربية','English')+'</span>';
