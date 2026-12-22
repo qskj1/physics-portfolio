@@ -216,7 +216,12 @@ click('csv',()=>download(['DEPT_ft,GR_API,RT_ohm_m,RHOB_g_cc,NPHL_pct,CALI_in,ph
 click('samples',()=>download(['core_id,top_ft,base_ft,core_pct,grain_density_g_cc,log_ft,phiD_pct,delta_pp,'+keys,...pairs].join('\r\n'),'cores.csv','text/csv;charset=utf-8'));
 click('json',()=>download(JSON.stringify({well:'Wellington KGS 1-32',API:'15-191-22591',source:'https://www.kgs.ku.edu/PRS/Ozark/well_1_32.html',depthDatum:'Kelly bushing',windowFt:{from:start,toExclusive:start+size},stepFt:.5,selectedFt:depth,model:Object.fromEntries(keys.split(',').map((k,i)=>[k,params[i]])),sampleCount:section.length,passCount:section.filter(pass).length,passFt:section.filter(pass).length*.5,pairedCount:paired.length,maePp:paired.length?meanAbs(paired):null},null,2),'report.json','application/json'))}
 mount();document.fonts.ready.then(redraw);window.addEventListener('resize',()=>{cancelAnimationFrame(renderFrame);renderFrame=requestAnimationFrame(redraw)});
-</script></body></html>
+</script><script>(()=>{const want=new URLSearchParams(location.search).get('lang');if(want!=='ar'&&want!=='en')return;
+let clicks=0,wait=0,ticks=0;const timer=setInterval(()=>{
+if((document.documentElement.lang||'en').slice(0,2)===want){if(++wait>8)clearInterval(timer);return}
+const b=document.querySelector('#lang,#local,#language,[data-act=lang],[data-act=language],[data-do=lang],[data-do=language],[data-action=lang]');
+if(++ticks>200||clicks>3)return clearInterval(timer);
+if(b&&document.readyState==='complete'&&ticks%8===1){clicks++;wait=0;b.click()}},100)})();</script></body></html>
 
 <!-- Font notices for embedded families and alternatives
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)

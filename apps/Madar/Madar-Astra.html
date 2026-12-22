@@ -388,7 +388,12 @@ $('record').onclick=()=>{pause();if(runs.length<40){runs.unshift([body,offset,ti
 $('openBook').onclick=()=>{pause();$('book').focus()};$('entries').onclick=e=>{let j=e.target.dataset;if(j.get!==undefined){pause();[body,offset,tick,vel,mass]=runs[j.get];mode=true;render();$('clock').focus();$('clock').scrollIntoView({block:'center'})}if(j.remove!==undefined){runs.splice(+j.remove,1);keep()}};
 $('bookcsv').onclick=()=>save('Madar-notebook.csv','target_id,start_TDB,elapsed_d,velocity_pct,mu_pct,separation_km,unaltered_separation_km,between_models_km\n'+runs.map(([j,d,t,v,m,e,u,q])=>[obs[j].id,ep(d),t/(j===4?4:1),v,m,e,u,q].join(',')).join('\n'));
 init();new ResizeObserver(()=>{if(sky.clientWidth&&sky.clientHeight)draw()}).observe(sky)
-</script></body></html>
+</script><script>(()=>{const want=new URLSearchParams(location.search).get('lang');if(want!=='ar'&&want!=='en')return;
+let clicks=0,wait=0,ticks=0;const timer=setInterval(()=>{
+if((document.documentElement.lang||'en').slice(0,2)===want){if(++wait>8)clearInterval(timer);return}
+const b=document.querySelector('#lang,#local,#language,[data-act=lang],[data-act=language],[data-do=lang],[data-do=language],[data-action=lang]');
+if(++ticks>200||clicks>3)return clearInterval(timer);
+if(b&&document.readyState==='complete'&&ticks%8===1){clicks++;wait=0;b.click()}},100)})();</script></body></html>
 
 <!-- Font notices
 Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)

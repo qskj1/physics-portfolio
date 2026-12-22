@@ -54,8 +54,8 @@ const tag=key=>`<span class="tag ${key}">${icon(key)} ${fields[key][language]}</
 // Accept technical terms in both definite and indefinite forms.
 const clean=value=>value.normalize('NFKD').toLowerCase().replace(/[\u0640\u064b-\u065f]/g,'').replace(/(^|\s)ال(?=[ء-ي]{3,})/gu,'$1').trim();
 
-const autoPhysLink=p=>['AutoPhys','Genesis','Project-Infinity','AcceleratorLab'].includes(p.id)?p.src+'?lang='+tr('en','ar'):p.src;
-function catalogLink(p){return autoPhysLink(p)+(p.passLanguage?tr('','#ar'):'')}
+// Every app reads ?lang= and opens in the language chosen here.
+const catalogLink=p=>p.src+'?lang='+tr('en','ar');
 function renderGallery(){
   const q=clean($('search').value);
   const byName=projects.find(p=>clean(p.name)===q||clean(p.id)===q||clean(p.release||'')===q&&q);
@@ -72,7 +72,7 @@ function renderGallery(){
         <div class="cardSkills">${p.skills[language].map(s=>'<span>'+s+'</span>').join('')}</div>
         <div class="cardActions">
           <button class="details" aria-label="${tr('View details for ','عرض تفاصيل ')+p.name}">${tr('View details','عرض التفاصيل')}${icon('right','flip')}</button>
-          <a class="direct" target="_blank" rel="noopener" href="${catalogLink(p)}${p.release==='MicroscopyLab-V2'?tr('','?lang=ar'):p.id==='GeoMag'?tr('','#ar'):''}" title="${tr('Open app','افتح التطبيق')}" aria-label="${tr('Open app in a new tab, ','افتح التطبيق في علامة تبويب جديدة، ')+p.name}">${tr('Open app','افتح التطبيق')}${icon('launch','flip')}</a>
+          <a class="direct" target="_blank" rel="noopener" href="${catalogLink(p)}" title="${tr('Open app','افتح التطبيق')}" aria-label="${tr('Open app in a new tab, ','افتح التطبيق في علامة تبويب جديدة، ')+p.name}">${tr('Open app','افتح التطبيق')}${icon('launch','flip')}</a>
         </div>
       </div>
     </article>`).join('');
@@ -123,7 +123,7 @@ function openDetail(id,trigger){
   $('summary').textContent=current.summary[language];
   $('scope').textContent=current.note[language];
   $('keySkills').innerHTML=current.skills[language].map(s=>'<li>'+icon('check')+s+'</li>').join('');
-  $('launch').href=catalogLink(current)+(current.release==='MicroscopyLab-V2'?tr('','?lang=ar'):current.id==='GeoMag'?tr('','#ar'):'');
+  $('launch').href=catalogLink(current);
   $('projectPost').href='downloads/projects/'+(current.release||current.id)+'-'+tr('EN','AR')+'.jpg';
   showShot(matchMedia("(max-width: 560px)").matches);
   $('detail').showModal();

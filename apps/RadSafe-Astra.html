@@ -178,7 +178,12 @@ let from,to;
 function seek(e){let r=chart.getBoundingClientRect();select(from+(e.clientX-r.left-53)/(r.width-67)*(to-from))}
 chart.onpointerdown=e=>{from=+chart.dataset.lo;to=+chart.dataset.hi;chart.setPointerCapture(e.pointerId);seek(e)};chart.onpointermove=e=>{if(chart.hasPointerCapture(e.pointerId))seek(e)};
 init();requestAnimationFrame(frame)
-</script></body></html>
+</script><script>(()=>{const want=new URLSearchParams(location.search).get('lang');if(want!=='ar'&&want!=='en')return;
+let clicks=0,wait=0,ticks=0;const timer=setInterval(()=>{
+if((document.documentElement.lang||'en').slice(0,2)===want){if(++wait>8)clearInterval(timer);return}
+const b=document.querySelector('#lang,#local,#language,[data-act=lang],[data-act=language],[data-do=lang],[data-do=language],[data-action=lang]');
+if(++ticks>200||clicks>3)return clearInterval(timer);
+if(b&&document.readyState==='complete'&&ticks%8===1){clicks++;wait=0;b.click()}},100)})();</script></body></html>
 
 <!-- Font notices
 Copyright 2019 The Manrope Project Authors (https://github.com/googlefonts/manrope)
