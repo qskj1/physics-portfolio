@@ -72,7 +72,8 @@ function renderFeatured(){
   $('featured').innerHTML=projects.slice(0,FEATURED).map((p,i)=>`<article class="feature ${p.field}" data-id="${p.id}">
       <div class="visual">
         <div class="frame"><div class="frameBar" aria-hidden="true"><b>${tr('FIG.','شكل')} ${number(i)}</b><span></span></div>
-          <img loading="lazy" decoding="async" ${twoSizes(p)} sizes="(max-width:900px) 94vw, 800px" width="1440" height="900" alt="${p.name} · ${tr('desktop preview','معاينة على الحاسوب')}"></div>
+          <picture><source media="(max-width:560px)" srcset="${shotOf(p,'-mobile')}" width="390" height="600">
+            <img loading="lazy" decoding="async" ${twoSizes(p)} sizes="(max-width:900px) 94vw, 800px" width="1440" height="900" alt="${p.name} · ${tr('app preview','معاينة التطبيق')}"></picture></div>
         <img class="phone" loading="lazy" decoding="async" src="${shotOf(p,'-mobile')}" width="390" height="844" alt="">
       </div>
       <div class="featureText"><span class="number" aria-hidden="true">${number(i)}</span>${tag(p.field)}

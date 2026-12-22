@@ -342,6 +342,7 @@ li .icon{color:var(--mint)}
   .stats span{font-size:12.5px}
   #figlabel{min-width:0;flex:1}
   .frameBar{height:30px}
+  .frame img{aspect-ratio:390/600}
   #gallery,#files,tbody{grid-template-columns:minmax(0,1fr)}
   .list .project{align-items:flex-start}
   .list .thumb{width:27%}
