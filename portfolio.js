@@ -169,9 +169,10 @@ function setFigure(delta=0) {
 let timer=0;
 function setPlaying(on){
   playing=on;clearInterval(timer);
-  if(on)timer=setInterval(()=>{if(!document.hidden&&scrollY<innerHeight&&!$('stack').matches(':hover,:focus-within')&&!document.documentElement.classList.contains('intro'))setFigure(1)},4200);
+  if(on)timer=setInterval(()=>{if(!document.hidden&&scrollY<innerHeight*.6&&!$('stack').matches(':hover,:focus-within')&&!document.documentElement.classList.contains('intro'))setFigure(1)},6000);
+  window.heroWave?.pause(!on);
   $('cycle').innerHTML=icon(on?'pause':'play');
-  $('cycle').setAttribute('aria-label',on?tr('Pause the slideshow','إيقاف العرض'):tr('Play the slideshow','تشغيل العرض'));
+  $('cycle').setAttribute('aria-label',on?tr('Pause the motion','إيقاف الحركة'):tr('Play the motion','تشغيل الحركة'));
 }
 function renderLanguage(){
   document.documentElement.lang=tr('en','ar');document.documentElement.dir=tr('ltr','rtl');
@@ -210,8 +211,8 @@ function view(list){
   $('gallery').classList.toggle('list',list);setPressed($('listBtn'),list);setPressed($('gridBtn'),!list)
 }
 $('gridBtn').onclick=()=>view(false);$('listBtn').onclick=()=>view(true);
-// Stepping by hand stops the slideshow and changes the wave behind it.
-const step=delta=>{setPlaying(false);setFigure(delta);window.heroWave?.set(figure%3)};
+// Stepping by hand stops the slideshow and the wave behind it.
+const step=delta=>{setPlaying(false);setFigure(delta)};
 $('previous').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('cycle').onclick=()=>setPlaying(!playing);
 function menu(on){
@@ -241,29 +242,15 @@ renderLanguage();spy();window.addEventListener('scroll',spy,{passive:true});
 const stats={statProjects:projects.length,statFields:new Set(projects.map(p=>p.field)).size,statLanguages:2};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 for(const id in stats)$(id).textContent=stats[id];
-function countUp(){
-  const start=performance.now();
-  (function tick(now){
-    const k=Math.min((now-start)/1100,1),e=1-(1-k)**3;
-    for(const id in stats)$(id).textContent=Math.round(stats[id]*e);
-    if(k<1)requestAnimationFrame(tick);
-  })(start);
-}
-if(!still){
-  setPlaying(true);
-  if(document.documentElement.classList.contains('intro'))window.addEventListener('introend',countUp,{once:true});
-  else countUp();
-}
+if(!still)setPlaying(true);
 
-// Light that follows the cursor, and featured screenshots that turn slightly towards it.
+// Featured screenshots turn slightly towards the cursor.
 if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   let queued=false,event;
   addEventListener('pointermove',e=>{
     event=e;if(queued)return;queued=true;
     requestAnimationFrame(()=>{
       queued=false;
-      const root=document.documentElement.style;
-      root.setProperty('--px',event.clientX+'px');root.setProperty('--py',event.clientY+'px');
       const card=event.target.closest?.('.feature,.project,.file');if(!card)return;
       const b=card.getBoundingClientRect(),x=event.clientX-b.left,y=event.clientY-b.top;
       card.style.setProperty('--mx',x+'px');card.style.setProperty('--my',y+'px');
