@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070f18">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>GeoMag · magnetic survey lab · Siraj Qutb</title>
+<title>GeoMag · Magnetic survey lab · Siraj Qutb</title>
 <meta name="description" content="A buried target could lie west or east of a survey line. Choose where to walk a second line and find out which, in a computer-made magnetic survey.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="GeoMag · magnetic survey lab · Siraj Qutb">
+<meta property="og:title" content="GeoMag · Magnetic survey lab · Siraj Qutb">
 <meta property="og:description" content="A buried target could lie west or east of a survey line. Choose where to walk a second line and find out which, in a computer-made magnetic survey.">
 <meta property="og:url" content="https://qskj1.github.io/physics-portfolio/apps/GeoMag-V2.html">
 <meta property="og:image" content="https://qskj1.github.io/physics-portfolio/downloads/projects/GeoMag-V2-EN.jpg">
@@ -2151,7 +2151,7 @@ function say(text){$('toast').dir=/^[0-9]/.test(text)?'ltr':'auto';$('toast').te
 ;
 const folio=()=>`<div class="folio"><a href="../index.html#project/GeoMag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span class="en" lang="en" dir="ltr">Siraj Qutb · Portfolio</span><span class="ar" lang="ar" dir="rtl">سراج قطب · ملف الأعمال</span></a></div>`;
 function shell(){
- const html=document.documentElement; html.dir=ar?'rtl':'ltr'; html.lang=T('en','ar');document.title=T('GeoMag · magnetic survey lab · Siraj Qutb','GeoMag · مختبر المسح المغناطيسي · سراج قطب');
+ const html=document.documentElement; html.dir=ar?'rtl':'ltr'; html.lang=T('en','ar');document.title=T('GeoMag · Magnetic survey lab · Siraj Qutb','GeoMag · مختبر المسح المغناطيسي · سراج قطب');
  const siteControl=`<div class="site-choice">${icon('pin')}<select id="city" aria-label="${T('Choose station','اختر الموقع')}">${opt([...stations.map((v,i)=>[i,L(v)]),[-1,T('Custom coordinates…','إحداثيات أخرى…')]],site.city)}</select>${icon('down')}</div>`;
  $('app').innerHTML=folio()+`<header><div class="wrap mast">
  <div dir="ltr" class="brand">${logo}GeoMag</div>
