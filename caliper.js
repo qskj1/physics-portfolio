@@ -20,13 +20,18 @@
     document.querySelectorAll('.benchTop .match').forEach(m => m.setAttribute('d', `M${x} 97V136`));
     document.querySelector('.benchTop .part').setAttribute('width', mm * MM);
     $('lens').setAttribute('viewBox', `${x - 60} 80 120 80`);
+    // Leave out numbers that the edge of the magnifier would cut in half.
+    $('lens').querySelectorAll('text').forEach(l => {
+      const at = +l.getAttribute('x') + (l.closest('.slider') ? mm * MM : 0);
+      l.style.visibility = Math.abs(at - x) < 50 ? '' : 'hidden';
+    });
     const u = v => `<bdi dir="ltr">${v} mm</bdi>`;
     slider.setAttribute('aria-valuetext', mm.toFixed(2) + ' mm');
     $('reading').innerHTML = [
       [tr('Main scale', 'التدريج الرئيسي'), u(whole)],
       [tr('Vernier', 'الورنية'), u(`${n} × 0.05`)],
       [tr('Reading', 'القراءة'), u(mm.toFixed(2)), 'total'],
-      [tr('Uncertainty from resolution', 'الارتياب الناتج عن الدقة'), u('0.05/√12 = ' + (STEP / Math.sqrt(12)).toFixed(3))]
+      [tr('Uncertainty from resolution', 'الارتياب الناتج عن أصغر تدريج'), u('0.05/√12 = ' + (STEP / Math.sqrt(12)).toFixed(3))]
     ].map(([k, v, c = '']) => `<div class="${c}"><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     $('benchMore').innerHTML = `<span>${tr('See repeated readings in Miqyas', 'شاهد القراءات المتكررة في Miqyas')}</span>${icon('right', 'flip')}`;
   };

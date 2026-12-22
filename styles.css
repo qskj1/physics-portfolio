@@ -371,7 +371,7 @@ li .icon{color:var(--mint)}
   .more38 .btn{width:100%}
   #roles{grid-template-columns:minmax(0,1fr)}
   #roles button+button{border-inline-start:0;border-top:1px solid var(--line)}
-  #lens{position:static;display:block;width:100%;aspect-ratio:2;border:0;border-top:1px solid var(--line);border-radius:0}
+  #lens{position:static;display:block;width:100%;aspect-ratio:1.5;border:0;border-top:1px solid var(--line);border-radius:0}
   #reading{grid-template-columns:repeat(2,minmax(0,1fr))}
   .contactLinks{flex-direction:column}
   .contactLinks .btn{padding-inline:14px;font-size:var(--t3)}
