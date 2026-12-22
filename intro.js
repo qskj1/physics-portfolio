@@ -6,8 +6,8 @@
   if (!root.classList.contains('intro')) return;
   const ar = (() => { try { return localStorage.getItem('physPortfolio.language') === 'ar'; } catch { return false; } })();
   const text = ar
-    ? {name: 'سراج قطب', sub: 'خريج فيزياء · برمجيات علمية تفاعلية', skip: 'تخطّي'}
-    : {name: 'Siraj Qutb', sub: 'Physics graduate · Interactive scientific software', skip: 'Skip'};
+    ? {name: 'سراج قطب', sub: 'خريج فيزياء · القياس والمعايرة', skip: 'تخطّي'}
+    : {name: 'Siraj Qutb', sub: 'Physics graduate · Measurement and calibration', skip: 'Skip'};
   // Reduced motion: no moving dots, only the name fading in.
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const HOLD = calm ? 3.4 : 4.6, MINT = '94,242,210', AMBER = '255,180,84';
