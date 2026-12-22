@@ -25,23 +25,23 @@ function icon(name,cls='') {
 }
 all('[data-icon]').forEach(node=>node.outerHTML=icon(node.dataset.icon,node.className));
 const fields={
-  all:['All','الكل'],energy:['Energy','الطاقة'],materials:['Materials','المواد'],
+  all:['All','الكل'],data:['Data & quality','البيانات والجودة'],energy:['Energy','الطاقة'],materials:['Materials','المواد'],
   medical:['Nuclear & life sciences','الفيزياء النووية والحيوية'],optics:['Optics & waves','البصريات والموجات'],
-  earth:['Earth & space','الأرض والفضاء'],data:['Data & quality','البيانات والجودة']
+  earth:['Earth & space','الأرض والفضاء']
 };
 const figures=[['Wave interference','تداخل الموجات'],['Radial waves','موجات دائرية'],['Standing wave','موجة واقفة']];
 const skillRows={
-  energy:[['GridSim',1],['FluidLab',1],['ThermoScan',2]],
-  materials:[['NanoLab',2],['CryoLab',0],['MaterialsLab',0]],
-  medical:[['RadSafe',0],['MedPhys',1],['MedPhys',0]],
-  optics:[['LaserLab',2],['OptiBench',2],['AcoustiLab',0]],
-  earth:[['SpaceLab',0],['Seismo',2],['ClimateLab',1]],
-  data:[['MotionLab',2],['Miqyas',0],['DataPhys',0]]
+  data:[['Miqyas',1],['QualityScope',0],['DataPhys',1]],
+  energy:[['ElectroLab',2],['PetroPhys',1],['ThermoScan',0]],
+  materials:[['MaterialsLab',0],['CryoLab',0],['NanoLab',2]],
+  medical:[['RadSafe',2],['BioPhys',1],['MedPhys',1]],
+  optics:[['MicroscopyLab',0],['OptiBench',1],['AcoustiLab',0]],
+  earth:[['GeoMag',0],['Seismo',2],['ClimateLab',2]]
 };
-// Display order: visually striking first, mixed so similar-looking projects and same-field
-// projects are never back to back. The same order holds inside every field filter,
-// and the first eight form the Featured group. Projects not listed here go last.
-const showcase=["Genesis","HydroLab","LaserLab","NuclearPower","ClimateLab","AutoPhys","Project-Infinity","AcceleratorLab","PetroPhys","WaveLab","GeoMag","SemiFab","CoolTech","SpaceLab","BioPhys","FluidLab","Spectra","AtmoLab","CryoLab","RadSafe","Seismo","GridSim","MedPhys","Madar","ThermoScan","MaterialsLab","AstroSky","ElectroLab","NanoLab","Miqyas","OptiBench","MotionLab","MicroscopyLab","QualityScope","AcoustiLab","SensorLab","DesalLab","DataPhys"];
+// Display order: the first eight form the Featured group and lead with calibration, uncertainty
+// and quality work. The rest go visually striking first. Same-field projects are never back to
+// back in Featured. The same order holds inside every field filter; unlisted projects go last.
+const showcase=["Miqyas","MaterialsLab","QualityScope","RadSafe","DataPhys","MicroscopyLab","HydroLab","LaserLab","Genesis","NuclearPower","ClimateLab","AutoPhys","Project-Infinity","AcceleratorLab","PetroPhys","WaveLab","GeoMag","SemiFab","CoolTech","SpaceLab","BioPhys","FluidLab","Spectra","AtmoLab","CryoLab","Seismo","GridSim","MedPhys","Madar","ThermoScan","AstroSky","ElectroLab","NanoLab","OptiBench","MotionLab","AcoustiLab","SensorLab","DesalLab"];
 const place=p=>{const i=showcase.indexOf(p.id);return i<0?showcase.length:i};
 projects.sort((a,b)=>place(a)-place(b));
 projects.forEach((p,i)=>p.featured=i<8);
