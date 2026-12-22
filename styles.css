@@ -408,3 +408,11 @@ li .icon{color:#007969}
   #skills td,#skills tbody tr:last-child>*{border-color:#ffffff17}
   #skills td small{color:#93a9b8}
 }
+
+#contact{background:#07131f;color:#e6eef4;border-bottom:1px solid #ffffff14}
+#contact h2{color:#fff}
+#contact .sub{color:#9fb3c2}
+.contactLinks{display:flex;flex-wrap:wrap;gap:14px}
+@media(max-width:820px){.lead .actions{flex-wrap:wrap}}
+.place{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+@media(max-width:560px){.place .bar{display:none}}

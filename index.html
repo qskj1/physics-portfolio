@@ -22,9 +22,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <script>try{if(!sessionStorage.getItem('physIntro')){document.documentElement.classList.add('intro');setTimeout(function(){document.documentElement.classList.remove('intro')},7500)}}catch(e){}</script>
   <link rel="icon" href="assets/mark.svg">
-  <link rel="stylesheet" href="styles.css?v=5">
-  <script defer src="catalog.js"></script>
-  <script defer src="portfolio.js?v=5"></script>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <script defer src="catalog.js?v=6"></script>
+  <script defer src="portfolio.js?v=6"></script>
   <script defer src="wave.js?v=5"></script>
   <script defer src="intro.js?v=5"></script>
 </head>
@@ -38,6 +38,7 @@
         <a href="#projects" data-ar="المشاريع">Projects</a>
         <a href="#skills" data-ar="المهارات">Skills</a>
         <a href="#downloads" data-ar="التنزيلات">Downloads</a>
+        <a href="#contact" data-ar="التواصل">Contact</a>
       </nav>
       <div class="utilities">
         <button id="language"><i data-icon="globe"></i><span lang="ar">العربية</span></button>
@@ -50,13 +51,14 @@
       <canvas id="wave" aria-hidden="true"></canvas>
       <div class="wrap heroInner">
         <div class="lead">
-          <div class="status"><span class="dot"></span><span data-ar="أبحث عن فرصة في مجال الفيزياء">Open to physics roles</span><span class="bar"></span><i data-icon="pin"></i><span data-ar="السعودية">Saudi Arabia</span></div>
+          <div class="status"><span class="dot"></span><span data-ar="أبحث عن فرصة في المعايرة أو الجودة أو المختبرات">Open to calibration, quality and lab roles</span><span class="place"><span class="bar"></span><i data-icon="pin"></i><span data-ar="السعودية">Saudi Arabia</span></span></div>
           <h1 id="intro" data-ar="سراج قطب">Siraj Qutb</h1>
           <p class="role" data-ar="خريج فيزياء، أبني برمجيات علمية تفاعلية.">Physics graduate building interactive scientific software.</p>
           <p class="more" data-ar="استكشف مشاريع ثنائية اللغة في القياس والمحاكاة وتحليل البيانات.">Explore bilingual projects in measurement, simulation and data analysis.</p>
           <div class="actions">
             <a class="btn primary" href="#projects"><span data-ar="استكشف المشاريع">Explore projects</span><i data-icon="down"></i></a>
             <a class="btn secondary" id="pdf" href="downloads/Siraj-Portfolio-EN.pdf" download><i data-icon="download"></i><span data-ar="ملف الأعمال">Portfolio PDF</span></a>
+            <a class="btn secondary" href="#contact"><i data-icon="mail"></i><span data-ar="تواصل معي">Contact me</span></a>
           </div>
         </div>
       </div>
@@ -100,6 +102,17 @@
       <h2 data-ar="التنزيلات">Downloads</h2>
       <p class="sub" data-ar="ملف أعمال لإرفاقه بالسيرة الذاتية وصور للمشاركة على لينكدإن.">A short portfolio for my CV and artwork for LinkedIn.</p>
       <div id="files"></div>
+    </section>
+    <section id="contact" class="section">
+      <div class="wrap">
+        <h2 data-ar="التواصل">Contact</h2>
+        <p class="sub" data-ar="أبحث عن فرصة في المعايرة أو الجودة أو المختبرات في السعودية.">I am looking for a calibration, quality or lab role in Saudi Arabia.</p>
+        <!-- Contact links: each address appears only here. -->
+        <div class="contactLinks">
+          <a class="btn primary" href="mailto:sragqutp@gmail.com"><i data-icon="mail"></i><bdi dir="ltr">sragqutp@gmail.com</bdi></a>
+          <a class="btn secondary" href="https://www.linkedin.com/in/siraj-qutb-076b9b2b0/" target="_blank" rel="noopener"><i data-icon="linkedin"></i><span data-ar="لينكدإن">LinkedIn</span></a>
+        </div>
+      </div>
     </section>
   </main>
   <footer>

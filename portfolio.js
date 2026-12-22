@@ -17,6 +17,8 @@ const icons = {
   medical:'<circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M8 12H2a10 10 0 0 1 5-8.66l3 5.2A4 4 0 0 0 8 12ZM16 12h6a10 10 0 0 0-5-8.66l-3 5.2A4 4 0 0 1 16 12ZM10 15.46l-3 5.2a10 10 0 0 0 10 0l-3-5.2a4 4 0 0 1-4 0Z"/>',
   optics:'M2 12c4.5 0 3.5-8 7-8s2.5 16 6 16 2.5-8 7-8',
   earth:'<circle cx="12" cy="12" r="8"/><path d="M4 13C-4 22 8 19 15 14S26 3 18 6"/>',
+  mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>',
+  linkedin:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.1M12 17v-6.5M12 13.5c0-4 5-4 5 0V17"/>',
   data:'M3 3v18h18M8 16v-5m5 5V6m5 10V9',check:'M4 12l5 5 11-11'
 };
 function icon(name,cls='') {
@@ -30,6 +32,7 @@ const fields={
   earth:['Earth & space','الأرض والفضاء']
 };
 const figures=[['Wave interference','تداخل الموجات'],['Radial waves','موجات دائرية'],['Standing wave','موجة واقفة']];
+// Each entry is [project id, index into that project's skills].
 const skillRows={
   data:[['Miqyas',1],['QualityScope',0],['DataPhys',1]],
   energy:[['ElectroLab',2],['PetroPhys',1],['ThermoScan',0]],
@@ -224,7 +227,7 @@ if(!still&&'IntersectionObserver' in window){
       n.addEventListener('transitionend',ev=>{if(ev.target===n)n.classList.remove('reveal','in')});
     });
   },{rootMargin:'0px 0px -6% 0px'});
-  all('.sectionTop,#filters,.project,.groupTitle,#future,#skills .wrap>*,#downloads>*,.file').forEach(n=>{n.classList.add('reveal');seen.observe(n)});
+  all('.sectionTop,#filters,.project,.groupTitle,#future,#skills .wrap>*,#downloads>*,.file,#contact .wrap>*').forEach(n=>{n.classList.add('reveal');seen.observe(n)});
 }
 
 // Browsers can treat separate file:// URLs as distinct origins and open the
