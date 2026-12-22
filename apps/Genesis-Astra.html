@@ -192,8 +192,6 @@ h1,.gen h1{margin:7px 0;font-size:52px}
 @media(min-width:371px) and (max-width:850px){header .icon{width:44px;min-width:44px}#lang{min-width:44px}}
 #trace{font-variant-numeric:tabular-nums}
 #stage{outline-offset:-4px}
-#home{color:var(--dim);font-size:15px;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
-#home:hover{color:#fff;text-decoration:underline}
 .group button,#compare select{min-height:44px}
 #try{color:var(--accent);font-size:15px;line-height:1.4;margin:0 0 10px}
 #switch button[aria-pressed=true]{background:var(--accent);color:#07141b;font-weight:600}
@@ -209,8 +207,6 @@ h1,.gen h1{margin:7px 0;font-size:52px}
 @media(min-width:851px){.gen{--side:clamp(340px,30vw,470px)}.gen #switch{max-width:none}}
 @media(min-width:851px) and (max-height:770px){.gen #question{margin:10px 0 8px}.gen #context{min-height:3em;margin:0 0 8px}.gen #results{margin:10px 0}.gen #try{margin-bottom:6px}}
 @media(max-width:850px){
-#home{font-size:14px;grid-column:1;grid-row:2}
-.gen #classic{grid-column:2;grid-row:2;margin:0;max-width:none;justify-self:end}
 #try{grid-column:1/-1;margin:0;font-size:14px}
 .gen #fact{max-width:none}
 .gen #caption,.gen #caption:lang(ar){top:6px;font-size:12px;max-width:none}
@@ -218,10 +214,22 @@ h1,.gen h1{margin:7px 0;font-size:52px}
 .gen #context{font-size:14px;min-height:0}
 .row{font-size:13px}
 }
-@media(max-width:370px){#classic{padding:0 8px;font-size:12px}#home{font-size:13px}}
-</style></head><body><div id="app">
+@media(max-width:370px){#classic{padding:0 8px;font-size:12px}}
+#app{height:calc(100dvh - 32px)}
+@media(max-width:850px){#app{height:auto;min-height:calc(100dvh - 32px)}}
+</style><style id="folio-style">
+.folio{position:relative;z-index:3;height:32px;padding-inline:var(--gap);background:#060b15}
+.folio a{display:flex;align-items:center;gap:6px;position:relative;height:32px;font:600 13px/1 "IBM Plex Sans Arabic",Plex,system-ui,sans-serif;letter-spacing:0;text-decoration:none;color:#b7c6d7;width:max-content}
+.folio a:before{content:"";position:absolute;inset:0 -8px -12px}
+.folio svg{width:14px;height:14px;flex:none}
+.folio a:hover{text-decoration:underline;text-underline-offset:3px}
+.folio a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.folio .ar,html:lang(ar) .folio .en{display:none}html:lang(ar) .folio .ar{display:inline}
+html[dir=rtl] .folio svg{transform:scaleX(-1)}
+@media print{.folio{display:none}}
+</style></head><body><div class="folio"><a href="../index.html#project/Genesis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span class="en" lang="en" dir="ltr">Siraj Qutb · Portfolio</span><span class="ar" lang="ar" dir="rtl">سراج قطب · ملف الأعمال</span></a></div><div id="app">
 <div id="stage" tabindex="0" role="img"><canvas id="scene"></canvas><canvas id="anno"></canvas></div><div id="veil"></div>
-<header><div class="logo" id="logo"></div><a id="home" href="../index.html#project/Genesis"></a><button id="classic" class="border"></button>
+<header><div class="logo" id="logo"></div><button id="classic" class="border"></button>
 <div class="flex"><button id="audio" class="icon"></button><button id="motion" class="icon"></button><button id="help" class="icon"></button><button id="lang"></button></div></header>
 <main><section id="info"><div id="tag" class="eyebrow"></div><h1></h1><div id="fact"></div>
 <div id="question"></div><div id="try"></div><div class="group" id="switch" role="group"><button id="a"></button><button id="b"></button></div>
@@ -1179,7 +1187,7 @@ function buttons(){
 }
 function copy(){
  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
- document.title=L('Genesis · Moon orbit simulation · Siraj Qutb','Genesis · محاكاة مدار القمر · سراج قطب');T('home',L('Siraj Qutb · Portfolio','سراج قطب · ملف الأعمال'));
+ document.title=L('Genesis · Moon orbit simulation · Siraj Qutb','Genesis · محاكاة مدار القمر · سراج قطب');
  btn('classic','jump',gen?L('Universe simulator','محاكي الكون'):L('Journey · 65 stops','الرحلة · 65 محطة'),true);
  btn('help','help',L('Guide & sources','الدليل والمصادر'));btn('close','close',L('Close','إغلاق'));
  btn('reset','reset',L('Reset experiment','إعادة التجربة'));
