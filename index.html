@@ -93,12 +93,13 @@
         <div id="archive">
           <div class="sectionTop">
             <h2><span data-ar="كل المشاريع">All projects</span><span id="count" aria-live="polite"></span></h2>
-            <div class="tools">
+            <div class="tools" id="tools" hidden>
               <label class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Search projects" data-label="البحث في المشاريع" placeholder="Search projects…" autocomplete="off" dir="auto"></label>
               <div class="view"><button id="gridBtn" aria-label="Grid view" data-label="عرض شبكي" aria-pressed="true"><i data-icon="grid"></i></button><button id="listBtn" aria-label="List view" data-label="عرض قائمة" aria-pressed="false"><i data-icon="list"></i></button></div>
             </div>
           </div>
-          <div id="filters" role="group" aria-label="Filter by field" data-label="تصفية حسب المجال"></div>
+          <p id="teaser" class="sub"></p>
+          <div id="filters" hidden role="group" aria-label="Filter by field" data-label="تصفية حسب المجال"></div>
           <div id="gallery" hidden></div>
           <div id="empty" hidden>
             <h3 data-ar="لا توجد مشاريع مطابقة">No matching projects</h3>
@@ -110,8 +111,8 @@
     </section>
     <section id="skills" class="section ruled">
       <div class="wrap">
-        <h2 data-ar="مصفوفة المهارات">Skills matrix</h2>
-        <p class="sub" data-ar="اختر مهارة لعرض مثال عليها من مشاريعي.">Select a skill to see the project that demonstrates it.</p>
+        <h2 data-ar="المهارات حسب المجال">Skills by field</h2>
+        <p class="sub" data-ar="تحت كل مهارة المشروع الذي يوضّحها. اخترها لعرض التفاصيل.">Under each skill is the project that shows it. Select one for details.</p>
         <div id="matrix"></div>
       </div>
     </section>

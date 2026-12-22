@@ -76,7 +76,7 @@ function renderFeatured(){
             <img loading="lazy" decoding="async" ${twoSizes(p)} sizes="(max-width:900px) 94vw, 800px" width="1440" height="900" alt="${p.name} · ${tr('app preview','معاينة التطبيق')}"></picture></div>
         <img class="phone" loading="lazy" decoding="async" src="${shotOf(p,'-mobile')}" width="390" height="844" alt="">
       </div>
-      <div class="featureText"><span class="number" aria-hidden="true">${number(i)}</span>${tag(p.field)}
+      <div class="featureText">${tag(p.field)}
         <h3><bdi dir="ltr">${p.name}</bdi></h3>
         <p>${p.summary[language]}</p>
         <div class="cardSkills">${p.skills[language].map(s=>'<span>'+s+'</span>').join('')}</div>
@@ -91,10 +91,12 @@ function renderGallery(){
     (!q || (byName?p===byName:clean([p.name,...p.summary,...(p.note||[]),...p.skills.flat(),...fields[p.field]].join(' ')).includes(q))));
   $('count').textContent=matches.length;
   $('count').setAttribute('aria-label',tr(matches.length+' projects','عدد المشاريع المعروضة '+matches.length));
-  $('gallery').hidden=!open;
+  $('gallery').hidden=$('tools').hidden=$('filters').hidden=!open;
+  $('teaser').hidden=open;
   $('empty').hidden=!open||!!matches.length;
   $('toggleAll').setAttribute('aria-expanded',String(open));
   $('toggleAll').innerHTML='<span>'+(open?tr('Show fewer','عرض أقل'):tr(`See all ${projects.length} projects`,`عرض كل المشاريع (${projects.length})`))+'</span>'+icon(open?'up':'down');
+  $('teaser').textContent=tr(`${projects.length-FEATURED} more projects, across the same ${Object.keys(skillRows).length} fields.`,`${projects.length-FEATURED} مشروعًا آخر في المجالات الـ${Object.keys(skillRows).length} نفسها.`);
   $('gallery').innerHTML=!open?'':matches.map(p=>`<article class="project" data-id="${p.id}">
       <div class="thumb"><img loading="lazy" decoding="async" src="${thumbOf(p)}" width="780" height="488" alt="${p.name} · ${tr('desktop preview','معاينة على الحاسوب')}"></div>
       <div class="cardText">${tag(p.field)}
@@ -113,11 +115,9 @@ function selectField(key){
   renderGallery();
 }
 function renderMatrix(){
-  const headings=language?['المجال','مثال ١','مثال ٢','مثال ٣']:['Field','Example 1','Example 2','Example 3'];
-  $('matrix').innerHTML=`<table><thead><tr>${headings.map(s=>'<th scope="col">'+s+'</th>').join('')}</tr></thead>
-    <tbody>${Object.entries(skillRows).map(([k,refs])=>`<tr><th scope="row">${tag(k)}</th>${refs.map(([id,n],i)=>{
-      const p=findProject(id);return `<td><button data-ref="${id}"><small>${headings[i+1]}</small><span>${p.skills[language][n]}<bdi dir="ltr">${p.name}</bdi></span>${icon('right','flip')}</button></td>`
-    }).join('')}</tr>`).join('')}</tbody></table>`;
+  $('matrix').innerHTML=Object.entries(skillRows).map(([k,refs])=>`<div class="skillRow"><h3>${tag(k)}</h3><ul>${refs.map(([id,n])=>{
+      const p=findProject(id);return `<li><button data-ref="${id}"><span>${p.skills[language][n]}<bdi dir="ltr">${p.name}</bdi></span>${icon('right','flip')}</button></li>`
+    }).join('')}</ul></div>`).join('');
 }
 function renderFiles(){
   const fileTypes=[
@@ -205,7 +205,7 @@ $('search').oninput=()=>{open=open||!!$('search').value.trim();renderGallery()};
 $('toggleAll').onclick=()=>{
   open=!open;
   if(!open){$('search').value='';selectField('all');$('archive').scrollIntoView({block:'start'})}
-  else renderGallery();
+  else{renderGallery();$('search').focus({preventScroll:true})}
 };
 $('reset').onclick=()=>{$('search').value='';selectField('all');$('search').focus()};
 function view(list){
