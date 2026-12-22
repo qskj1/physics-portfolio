@@ -227,7 +227,7 @@ if(!still&&'IntersectionObserver' in window){
       n.addEventListener('transitionend',ev=>{if(ev.target===n)n.classList.remove('reveal','in')});
     });
   },{rootMargin:'0px 0px -6% 0px'});
-  all('.sectionTop,#filters,.project,.groupTitle,#future,#skills .wrap>*,#downloads>*,.file,#contact .wrap>*').forEach(n=>{n.classList.add('reveal');seen.observe(n)});
+  all('#about .wrap>*,.sectionTop,#filters,.project,.groupTitle,#future,#skills .wrap>*,#downloads>*,.file,#contact .wrap>*').forEach(n=>{n.classList.add('reveal');seen.observe(n)});
 }
 
 // Browsers can treat separate file:// URLs as distinct origins and open the

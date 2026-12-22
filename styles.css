@@ -416,3 +416,9 @@ li .icon{color:#007969}
 @media(max-width:820px){.lead .actions{flex-wrap:wrap}}
 .place{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 @media(max-width:560px){.place .bar{display:none}}
+#about{background:#fff;border-bottom:1px solid var(--line);padding-block:44px 48px}
+#about .wrap{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2.4fr);gap:16px 40px}
+.aboutText{display:grid;gap:12px;max-width:760px;font-size:18px;line-height:1.65}
+.aboutText p+p{color:var(--muted)}
+[dir=rtl] .aboutText{line-height:1.9}
+@media(max-width:820px){#about .wrap{grid-template-columns:minmax(0,1fr)}.aboutText{font-size:16.5px}}
