@@ -265,13 +265,15 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 for(const id in stats)$(id).textContent=stats[id];
 if(!still)setPlaying(true);
 
-// Featured screenshots turn slightly towards the cursor.
+// Light that follows the cursor, and featured screenshots that turn slightly towards it.
 if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   let queued=false,event;
   addEventListener('pointermove',e=>{
     event=e;if(queued)return;queued=true;
     requestAnimationFrame(()=>{
       queued=false;
+      const root=document.documentElement.style;
+      root.setProperty('--px',event.clientX+'px');root.setProperty('--py',event.clientY+'px');
       const card=event.target.closest?.('.feature,.project,.file');if(!card)return;
       const b=card.getBoundingClientRect(),x=event.clientX-b.left,y=event.clientY-b.top;
       card.style.setProperty('--mx',x+'px');card.style.setProperty('--my',y+'px');

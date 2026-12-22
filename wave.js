@@ -1,6 +1,6 @@
 'use strict';
 // Live wave-field background for the hero: a surface of dots displaced and
-// coloured by two interfering sources. It stays dim so the screenshots lead.
+// coloured by two interfering sources, the second drawn slightly to the pointer. It stays dim so the screenshots lead.
 (() => {
   const canvas = document.getElementById('wave');
   if (!canvas || !canvas.getContext) return;
@@ -13,9 +13,10 @@
     return `rgba(${c},${(.16 + .3 * k).toFixed(2)})`;
   });
   let w = 0, h = 0, row = 14, col = 7, amp = 30, t = 1.4, last = 0, raf = 0, onScreen = true, paused = false;
+  const pointer = {x: .5, y: .5, sx: .5, sy: .5};
 
   const field = (x, y) => {
-    const r1 = Math.hypot(x - w * .66, y - h * .3), r2 = Math.hypot(x - w * .62, y - h * .78);
+    const r1 = Math.hypot(x - w * .66, y - h * .3), r2 = Math.hypot(x - w * (.62 + (pointer.sx - .5) * .2), y - h * (.78 + (pointer.sy - .5) * .3));
     return (Math.sin(r1 * .05 - t * 1.8) / (1 + r1 / 420) + Math.sin(r2 * .05 - t * 1.8) / (1 + r2 / 420)) * .62;
   };
 
@@ -44,6 +45,7 @@
     raf = 0;
     if (paused || !onScreen || document.hidden) return;
     t += Math.min(now - last, 50) / 2000; last = now;
+    pointer.sx += (pointer.x - pointer.sx) * .05; pointer.sy += (pointer.y - pointer.sy) * .05;
     draw();
     raf = requestAnimationFrame(frame);
   }
@@ -57,6 +59,10 @@
   new ResizeObserver(size).observe(hero);
   document.addEventListener('visibilitychange', run);
   still.addEventListener('change', () => { if (!still.matches) run(); });
+  hero.addEventListener('pointermove', e => {
+    const b = hero.getBoundingClientRect();
+    pointer.x = (e.clientX - b.left) / b.width; pointer.y = (e.clientY - b.top) / b.height;
+  });
   window.heroWave = { pause(on) { paused = on; run(); } };
   size(); run();
 })();

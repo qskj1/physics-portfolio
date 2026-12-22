@@ -9,9 +9,10 @@
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ul{margin:0}
 body{background:var(--navy);font:16px/1.55 DM,Vazir,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
-/* Page backdrop: a faint measuring grid. */
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
+/* Page backdrop: a faint measuring grid, and a light that follows the cursor. */
+body:before,body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none}
 body:before{background:repeating-linear-gradient(90deg,#8fd0ff0b 0 1px,transparent 1px 96px),repeating-linear-gradient(0deg,#8fd0ff0b 0 1px,transparent 1px 96px),radial-gradient(900px 700px at 85% 10%,#10355a40,transparent 70%)}
+@media(hover:hover) and (pointer:fine){body:after{background:radial-gradient(560px circle at var(--px,50%) var(--py,-600px),#5ef2d212,transparent 70%)}}
 button,a,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 button,a{cursor:pointer;touch-action:manipulation}
 button{padding:0;border:none;background:none}
@@ -68,7 +69,7 @@ h1{font-size:clamp(54px,8.7vw,126px);letter-spacing:var(--tighter);line-height:.
 .btn:active{transform:scale(.97)}
 .btn .icon{width:19px;height:19px;stroke-width:2}
 .primary{color:#04251f;background:var(--mint)}
-.primary:hover{background:#8bffe6}
+.primary:hover{background:#8bffe6;box-shadow:0 0 44px -4px #5ef2d2c0}
 .secondary,.outline{border-color:#ffffff45;background:#0a182699;font-weight:500}
 .secondary:hover,.outline:hover{background:#ffffff17;border-color:#ffffff80}
 /* Tilted screenshots of the featured apps */
@@ -139,6 +140,8 @@ html.intro body>:not(.introLayer){visibility:hidden}
 .feature:nth-child(even) .visual{order:2}
 .visual{position:relative;perspective:1600px;transition:transform .3s var(--ease)}
 .visual.low{transform:translateY(20px)}
+.visual:before{content:"";position:absolute;inset:-9% -7%;background:radial-gradient(closest-side,var(--category),transparent);opacity:.17;transition:opacity .4s}
+.feature:hover .visual:before,.feature:focus-within .visual:before{opacity:.32}
 .frame{position:relative;border-radius:var(--r3);overflow:hidden;border:1px solid #ffffff30;background:var(--panel);box-shadow:0 40px 80px -30px #000;transition:transform .25s var(--ease),border-color .2s}
 .frame img{width:100%;aspect-ratio:1.6;height:auto;object-fit:cover;object-position:top}
 .frameBar{display:flex;align-items:center;gap:14px;height:34px;padding-inline:14px;border-bottom:1px solid var(--line);background:#0a1826}
