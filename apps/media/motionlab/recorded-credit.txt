@@ -1,0 +1,13 @@
+Pendelgesetz (mit Rechnung) — Rhetos, May 28, 2024
+https://commons.wikimedia.org/wiki/File:Pendelgesetz_(mit_Rechnung).webm
+
+Original and adapted recording licensed under CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The files recorded.mp4 here and its preview picture inside MotionLab contain a portrait excerpt of the original footage. The excerpt starts at 121.04 seconds, retains 180 frames at 25 frames per second and has been cropped, contrast-adjusted, muted and transcoded. The JPEG is a preview frame. The original experiment and footage are by Rhetos. MotionLab's measurements are independent. No endorsement is implied.
+
+Reproduce with FFmpeg and the original WebM named pend.webm
+
+ffmpeg -ss 121.04 -i pend.webm -vf "crop=362:628:486:0,eq=contrast=4.2:brightness=1.0:saturation=0.55" -an -frames:v 180 -c:v libx264 -crf 17 -g 8 recorded.mp4
+
+The 36 observations were marked by visual inspection of the bob at the bottom of the string every fifth frame. The meter scale uses the chalk dimension of 0.50 m. Estimated point uncertainty is 4 pixels. Film cadence is taken as recorded. Actual camera rate, the effective length to the center of mass, camera perspective and parallax are not independently verified. Honor the recording attribution and license if you share this clip or an export containing it.
