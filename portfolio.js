@@ -77,7 +77,7 @@ function renderFeatured(){
         <img class="phone" loading="lazy" decoding="async" src="${shotOf(p,'-mobile')}" width="390" height="844" alt="">
       </div>
       <div class="featureText">${tag(p.field)}
-        <h3><bdi dir="ltr">${p.name}</bdi></h3>
+        <h3><bdi dir="ltr" lang="en">${p.name}</bdi></h3>
         <p>${p.summary[language]}</p>
         <div class="cardSkills">${p.skills[language].map(s=>'<span>'+s+'</span>').join('')}</div>
         ${actions(p)}
@@ -100,7 +100,7 @@ function renderGallery(){
   $('gallery').innerHTML=!open?'':matches.map(p=>`<article class="project" data-id="${p.id}">
       <div class="thumb"><img loading="lazy" decoding="async" src="${thumbOf(p)}" width="780" height="488" alt="${p.name} · ${tr('desktop preview','معاينة على الحاسوب')}"></div>
       <div class="cardText">${tag(p.field)}
-        <h3><bdi dir="ltr">${p.name}</bdi></h3>
+        <h3><bdi dir="ltr" lang="en">${p.name}</bdi></h3>
         <p>${p.summary[language]}</p>
         ${actions(p)}
       </div>
@@ -116,7 +116,7 @@ function selectField(key){
 }
 function renderMatrix(){
   $('matrix').innerHTML=Object.entries(skillRows).map(([k,refs])=>`<div class="skillRow"><h3>${tag(k)}</h3><ul>${refs.map(([id,n])=>{
-      const p=findProject(id);return `<li><button data-ref="${id}"><span>${p.skills[language][n]}<bdi dir="ltr">${p.name}</bdi></span>${icon('right','flip')}</button></li>`
+      const p=findProject(id);return `<li><button data-ref="${id}"><span>${p.skills[language][n]}<bdi dir="ltr" lang="en">${p.name}</bdi></span>${icon('right','flip')}</button></li>`
     }).join('')}</ul></div>`).join('');
 }
 function renderFiles(){
@@ -165,7 +165,7 @@ function setFigure(delta=0) {
     // Only the visible cards, and the one coming next, are downloaded.
     if(depth<4&&!im.src){im.sizes='(max-width:900px) 88vw, 620px';im.srcset=`${thumbOf(p)} 780w, ${shotOf(p)} 1440w`;im.src=thumbOf(p)}
   });
-  $('figlabel').innerHTML=`<b>${tr('FIG.','شكل')} ${number(figure)}</b><bdi dir="ltr">${projects[figure].name}</bdi>`;
+  $('figlabel').innerHTML=`<b>${tr('FIG.','شكل')} ${number(figure)}</b><bdi dir="ltr" lang="en">${projects[figure].name}</bdi>`;
 }
 let timer=0;
 function setPlaying(on){
@@ -205,7 +205,7 @@ $('search').oninput=()=>{open=open||!!$('search').value.trim();renderGallery()};
 $('toggleAll').onclick=()=>{
   open=!open;
   if(!open){$('search').value='';selectField('all');$('archive').scrollIntoView({block:'start'})}
-  else{renderGallery();$('search').focus({preventScroll:true})}
+  else{const top=$('allTitle').getBoundingClientRect().top;renderGallery();window.scrollBy({top:$('allTitle').getBoundingClientRect().top-top,behavior:'instant'});$('allTitle').focus({preventScroll:true})}
 };
 $('reset').onclick=()=>{$('search').value='';selectField('all');$('search').focus()};
 function view(list){
@@ -219,7 +219,8 @@ $('cycle').onclick=()=>setPlaying(!playing);
 function menu(on){
   $('nav').classList.toggle('open',on);$('menu').setAttribute('aria-expanded',String(on));$('menu').innerHTML=icon(on?'close':'menu');
 }
-$('menu').onclick=()=>menu(!$('nav').classList.contains('open'));
+// The links come before the button in the page, so opening the menu moves focus to the first one.
+$('menu').onclick=()=>{const on=!$('nav').classList.contains('open');menu(on);if(on)$('nav').querySelector('a').focus({preventScroll:true})};
 document.addEventListener('click',e=>{if(!e.composedPath().includes($('menu'))&&$('nav').classList.contains('open'))menu(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){menu(false);$('menu').focus()}});
 const pages=all('nav a');
