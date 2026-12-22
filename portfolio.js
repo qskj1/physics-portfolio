@@ -130,16 +130,12 @@ function renderRoles(){
       <b><bdi dir="ltr" lang="en">${p.name}</bdi>${icon('right','flip')}</b><span>${p.skills[language].join(tr(', ','، '))}</span></button>`}).join('');
 }
 function renderFiles(){
-  const fileTypes=[
-    [tr('Portfolio PDF','ملف الأعمال'),'Siraj-Portfolio','pdf','A4 · PDF'],
-    [tr('LinkedIn banner','غلاف لينكدإن'),'Siraj-Banner','png','1584 × 396 · PNG'],
-    [tr('Share image','صورة للمشاركة'),'Siraj-Share','png','1200 × 630 · PNG']
-  ];
-  $('files').innerHTML=fileTypes.map(([label,file,ext,size])=>`<article class="file">
+  const label=tr('Portfolio PDF','ملف الأعمال'),file='Siraj-Portfolio';
+  $('files').innerHTML=`<article class="file">
       <img loading="lazy" src="assets/${file}-${tr('EN','AR')}.webp" width="720" height="320" alt="">
-      <div><h3>${label}</h3><bdi dir="ltr">${size}</bdi>
-      <div class="links">${[tr('EN','AR'),tr('AR','EN')].map(lang=>`<a download href="downloads/${file}-${lang}.${ext}" aria-label="${lang==='EN'?'English':'العربية'} · ${tr('Download ','تنزيل ')+label}">${icon('download')}<span lang="${lang.toLowerCase()}">${lang==='EN'?'English':'العربية'}</span></a>`).join('')}</div>
-    </div></article>`).join('');
+      <div><h3>${label}</h3><bdi dir="ltr">A4 · PDF</bdi>
+      <div class="links">${[tr('EN','AR'),tr('AR','EN')].map(lang=>`<a download href="downloads/${file}-${lang}.pdf" aria-label="${lang==='EN'?'English':'العربية'} · ${tr('Download ','تنزيل ')+label}">${icon('download')}<span lang="${lang.toLowerCase()}">${lang==='EN'?'English':'العربية'}</span></a>`).join('')}</div>
+    </div></article>`;
 }
 function showShot(mobile) {
   const src=shotOf(current,mobile?'-mobile':'');
