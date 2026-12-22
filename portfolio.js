@@ -65,7 +65,7 @@ function renderGallery(){
   $('count').setAttribute('aria-label',tr(matches.length+' projects','عدد المشاريع المعروضة '+matches.length));
   $('gallery').innerHTML=matches.map((p,i)=>`${!q&&field==='all'&&(i===0||i===8)?`<h3 class="groupTitle">${i===0?tr("Featured","مشاريع مختارة"):tr("More projects","مشاريع أخرى")} <bdi>${i===0?"08":String(projects.length-8)}</bdi></h3>`:""}
     <article class="project${p.featured?' featured':''}" data-id="${p.id}">
-      <div class="thumb"><img loading="eager" decoding="async" src="assets/thumbs/${p.release||p.id}${tr('','-ar')}.webp" width="780" height="488" alt="${p.name} · ${tr('desktop preview','معاينة على الحاسوب')}"></div>
+      <div class="thumb"><img loading="${i<3?'eager':'lazy'}" decoding="async" src="assets/thumbs/${p.release||p.id}${tr('','-ar')}.webp" width="780" height="488" alt="${p.name} · ${tr('desktop preview','معاينة على الحاسوب')}"></div>
       <div class="cardText">${p.featured?`<span class="badge">${tr('Featured','مختار')}</span>`:''}${tag(p.field)}
         <h3><bdi dir="ltr">${p.name}</bdi></h3>
         <p>${p.summary[language]}</p>
