@@ -13,7 +13,8 @@
  @media(min-width:381px) and (max-width:769px){nav{gap:2px}nav button{padding:0 6px}#classic span{display:inline;font-size:12px}#classic{gap:3px}}
  @media(max-width:380px){#phase{font-size:11px}.holdline #delta{font-size:11px}}
  #phase{pointer-events:none}.plot button[aria-current=true]:focus-visible{outline:3px solid #ffe098}.read strong{unicode-bidi:isolate}
- input#hold{width:24px;height:24px;min-height:24px;flex-shrink:0}
+ .check input#hold{appearance:none;-webkit-appearance:none;width:44px;height:44px;min-height:44px;margin:-10px;flex-shrink:0;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='1' y='1' width='22' height='22' rx='5' fill='%230d171f' stroke='%238aa0b3' stroke-width='2'/%3E%3C/svg%3E") center/24px no-repeat}
+.check input#hold:checked{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%238dffad'/%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='%23081011' stroke-width='3'/%3E%3C/svg%3E")}.check input#hold:focus-visible{outline-offset:-8px}
 button,select,.angles input,.scrub input,.holdline .check{min-height:44px}.icon{width:44px}.marker{width:44px;height:44px;min-height:44px}td button{min-height:44px;min-width:44px}summary{min-height:44px}
 button,a,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{user-select:none;-webkit-user-select:none}
 input[type=range]{touch-action:pan-y}
@@ -137,7 +138,8 @@ function loadMap(){
  const ctx=buffer.getContext('2d');ctx.drawImage(image,0,0,3200,2880);
  map=new Uint32Array(ctx.getImageData(0,0,3200,2880).data.buffer);queueScene()
  }
- if(image.complete)run();else image.onload=run
+ const spare=()=>{image.onerror=null;image.onload=run;image.src='media/laserlab/moon.webp'};
+ if(!image.complete){image.onload=run;image.onerror=spare}else if(image.naturalWidth)run();else spare()
 }
 function queueScene(){cancelAnimationFrame(sceneFrame);sceneFrame=requestAnimationFrame(scene)}
 function lunar(size,ang){
@@ -250,7 +252,7 @@ function labels(){
  lang:['العربية','English'],tag:['Real data · Apache Point Observatory','بيانات حقيقية · مرصد أباتشي بوينت'],title:['Lunar laser ranging','قياس بُعد القمر بالليزر'],intro:['',''],
  rt:['Pulse there and back','زمن ذهاب النبضة وعودتها'],rd:['Distance to the reflector','المسافة إلى العاكس'],station:['New Mexico, USA','نيومكسيكو، أمريكا'],credit:['Moon map: NASA LRO · not to scale','خريطة القمر: ناسا LRO · ليس بمقياس حقيقي'],nightLabel:['Session date (UTC)','تاريخ الجلسة (UTC)'],fitTitle:['How far off is the model?','كم يبتعد النموذج عن القياس؟'],fitIntro:['Pick any bar to select that measurement. Hide it to make the model predict it from the others.','اختر أي عمود لتحديد القياس. أخفه ليتوقّعه النموذج من بقية القياسات.'],anglesTitle:['Direction of the telescope, seen from the Moon','اتجاه التلسكوب كما يُرى من القمر'],fit:['Best fit','أفضل ملاءمة'],zero:['Set both to 0°','اضبط الزاويتين على 0°'],lonLabel:['Longitude','خط الطول'],latLabel:['Latitude','خط العرض'],predLabel:['Predicted range','المدى المتوقّع'],errLabel:['This point','هذه النقطة'],rmsLabel:['Typical miss of the fit (RMSE)','الخطأ المعتاد للملاءمة (RMSE)'],caption:['Measured − predicted, in metres. One bar per measurement, in time order from the left.','المقاس − المتوقّع بالمتر. عمود لكل قياس، بترتيب الزمن من اليسار.'],holdLabel:['Omit selected point from fit','استبعاد النقطة المحددة من الملاءمة'],recordsLabel:['All measurements with their timing uncertainty','كل القياسات مع ارتياب التوقيت'],recordNote:['Counts saturate at 999. The reported time uncertainty converts to a formal range uncertainty using cσ/2.','يتوقّف عداد الفوتونات عند 999. يتحول ارتياب الزمن إلى ارتياب في المدى وفق العلاقة ‎cσ/2‎.'],source:['APOLLO · Colmenares et al. (2023) · 1,290 normal points across 126 UTC dates','أبولّو · كولميناريس وآخرون (2023) · 1,290 نقطة رصد مجمّعة في 126 يومًا'],refs:['Methods and sources','المنهج والمصادر'],noteTitle:['How the measurement works','كيف يجري القياس؟']};
  for(let id in fields)put(id,t(...fields[id]));
- document.title='LaserLab · '+$('title').innerText+t(' · Siraj Qutb',' · سراج قطب');$('lang').lang=ar?'en':'ar';
+ document.title='LaserLab · '+$('title').innerText+t(' · Siraj Qutb',' · سراج قطب');document.querySelector('meta[name=description]').content=t('Replay real laser pulses sent to the Moon, then hide one measurement and see how well the others predict it.','أعد تشغيل نبضات ليزر حقيقية أُرسلت إلى القمر، ثم أخفِ قياسًا لترى كم تتوقّعه بقية القياسات.');$('lang').lang=ar?'en':'ar';
  btn('classic','classic',t('Earlier version','النسخة السابقة'),true);btn('guide','guide',t('Methods','المنهج'),true);btn('grid','grid',t('Lunar coordinates','إحداثيات القمر'));btn('prev','prev',t('Previous point','النقطة السابقة'));btn('next','next',t('Next point','النقطة التالية'));btn('csv','csv',t('Data (CSV)','البيانات (CSV)'),true);$('close').setAttribute('aria-label',t('Close','إغلاق'));voice();refresh()
 }
 function voice(){btn('sound',sound?'on':'off',t('Pulse sounds','صوت النبضة'));$('sound').setAttribute('aria-pressed',sound)}
