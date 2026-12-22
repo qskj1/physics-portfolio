@@ -272,16 +272,12 @@ if(!still&&matchMedia('(hover:hover) and (pointer:fine)').matches){
   },{passive:true});
 }
 
-// Reveal sections and cards as they scroll into view.
+// Featured screenshots settle into place as they arrive. Nothing is ever hidden, so a fast scroller always sees content.
 if(!still&&'IntersectionObserver' in window){
   const seen=new IntersectionObserver(entries=>{
-    entries.filter(e=>e.isIntersecting).forEach((e,i)=>{
-      const n=e.target;seen.unobserve(n);
-      n.style.setProperty('--d',Math.min(i,5)*70+'ms');n.classList.add('in');
-      n.addEventListener('transitionend',ev=>{if(ev.target===n)n.classList.remove('reveal','in')});
-    });
-  },{rootMargin:'0px 0px -6% 0px'});
-  all('#about .wrap>*,#projects h2,.feature,#filters,.more38,#skills .wrap>*,#downloads .wrap>*,#contact .wrap>*').forEach(n=>{n.classList.add('reveal');seen.observe(n)});
+    entries.filter(e=>e.isIntersecting).forEach(e=>{seen.unobserve(e.target);e.target.classList.remove('low')});
+  });
+  all('.visual').forEach(n=>{n.classList.add('low');seen.observe(n)});
 }
 
 // Browsers can treat separate file:// URLs as distinct origins and open the
