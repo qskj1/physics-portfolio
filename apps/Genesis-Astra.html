@@ -215,6 +215,7 @@ h1,.gen h1{margin:7px 0;font-size:52px}
 .row{font-size:13px}
 }
 @media(max-width:370px){#classic{padding:0 8px;font-size:12px}}
+#classic{border-color:transparent;background:none;box-shadow:none;color:#a9b8c9;font-weight:500;font-size:14px}#classic:hover{color:#fff}#classic svg{color:inherit;width:18px}
 #app{height:calc(100dvh - 32px)}
 @media(max-width:850px){#app{height:auto;min-height:calc(100dvh - 32px)}}
 </style><style id="folio-style">
@@ -1187,7 +1188,7 @@ function buttons(){
 }
 function copy(){
  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
- document.title=L('Genesis · Moon orbit simulation · Siraj Qutb','Genesis · محاكاة مدار القمر · سراج قطب');
+ document.title=L('Genesis · Moon orbit simulation · Siraj Qutb','Genesis · محاكاة مدار القمر · سراج قطب');document.querySelector('meta[name=description]').content=L('Predict the Moon’s position for 30 days with and without the Sun’s gravity, and check both predictions against NASA/JPL positions.','توقّع موضع القمر لمدة 30 يومًا مع جاذبية الشمس ومن دونها، وقارن التوقّعين بمواضع ناسا/JPL.');
  btn('classic','jump',gen?L('Universe simulator','محاكي الكون'):L('Journey · 65 stops','الرحلة · 65 محطة'),true);
  btn('help','help',L('Guide & sources','الدليل والمصادر'));btn('close','close',L('Close','إغلاق'));
  btn('reset','reset',L('Reset experiment','إعادة التجربة'));
