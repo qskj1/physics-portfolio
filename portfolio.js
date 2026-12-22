@@ -116,10 +116,14 @@ function selectField(key){
   all('#filters button').forEach(b=>setPressed(b,b.dataset.field===field));
   renderGallery();
 }
+const phone=matchMedia('(max-width:560px)');
+phone.onchange=renderMatrix;
 function renderMatrix(){
-  $('matrix').innerHTML=Object.entries(skillRows).map(([k,refs])=>`<div class="skillRow"><h3>${tag(k)}</h3><ul>${refs.map(([id,n])=>{
+  // On phones each field folds, and only the first one starts open.
+  const fold=phone.matches;
+  $('matrix').innerHTML=Object.entries(skillRows).map(([k,refs],i)=>`<${fold?'details':'div'} class="skillRow"${fold&&!i?' open':''}>${fold?'<summary>':''}<h3>${tag(k)}</h3>${fold?icon('down')+'</summary>':''}<ul>${refs.map(([id,n])=>{
       const p=findProject(id);return `<li><button data-ref="${id}"><span>${p.skills[language][n]}<bdi dir="ltr" lang="en">${p.name}</bdi></span>${icon('right','flip')}</button></li>`
-    }).join('')}</ul></div>`).join('');
+    }).join('')}</ul></${fold?'details':'div'}>`).join('');
 }
 function renderRoles(){
   $('roles').innerHTML=roles.map(([en,ar,id])=>{const p=findProject(id);return `<button data-ref="${id}"><small>${tr(en,ar)}</small>
