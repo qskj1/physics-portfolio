@@ -118,6 +118,19 @@ html.intro body>:not(.introLayer){visibility:hidden}
 .aboutText p+p{color:var(--muted)}
 [dir=rtl] .aboutText{line-height:1.75}
 
+/* One project per kind of job */
+.start{grid-column:2;margin-top:clamp(20px,3vw,40px)}
+.start h3{font-size:var(--t4);color:var(--muted);font-weight:500;margin-bottom:14px}
+#roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #ffffff26;border-radius:var(--r3);overflow:hidden;background:#0a182699}
+#roles button{display:grid;gap:4px;align-content:start;padding:20px 22px;text-align:start;transition:background .15s}
+#roles button+button{border-inline-start:1px solid var(--line)}
+#roles button:hover{background:#5ef2d217}
+#roles button:focus-visible{outline-offset:-4px}
+#roles small{font-size:var(--t2);color:var(--mint)}
+#roles b{display:flex;align-items:center;justify-content:space-between;font:600 var(--t5)/1.4 var(--head)}
+#roles .icon{width:16px;color:#7f97a8}
+#roles span{font-size:var(--t2);color:var(--muted)}
+
 /* Featured projects */
 #projects{overflow-x:clip}
 #featured{display:grid;gap:clamp(72px,9vw,136px);margin-top:clamp(36px,5vw,72px)}
@@ -293,6 +306,7 @@ li .icon{color:var(--mint)}
   .phone{display:none}
   .featureText{position:relative}
   #about .wrap{grid-template-columns:minmax(0,1fr)}
+  .start{grid-column:1}
   #files{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:820px){
@@ -339,6 +353,8 @@ li .icon{color:var(--mint)}
   .list .project p{font-size:var(--t2)}
   .list .cardActions{gap:16px;flex-wrap:wrap}
   .more38 .btn{width:100%}
+  #roles{grid-template-columns:minmax(0,1fr)}
+  #roles button+button{border-inline-start:0;border-top:1px solid var(--line)}
   .contactLinks{flex-direction:column}
   .contactLinks .btn{padding-inline:14px;font-size:var(--t3)}
   dialog{margin:0;inset:0;width:100%;max-width:100%;max-height:100dvh;height:100dvh;border-radius:0;border:0}

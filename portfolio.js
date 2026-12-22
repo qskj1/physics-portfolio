@@ -41,6 +41,8 @@ const skillRows={
   optics:[['MicroscopyLab',0],['OptiBench',1],['AcoustiLab',0]],
   earth:[['GeoMag',0],['Seismo',2],['ClimateLab',2]]
 };
+// One project to open first for each kind of job.
+const roles=[['Calibration','المعايرة','Miqyas'],['Quality','الجودة','QualityScope'],['Laboratory','المختبرات','RadSafe']];
 // Display order. The first FEATURED projects are shown large and in the hero; they alternate
 // striking visuals with calibration and quality work. The rest are mixed by field and look.
 // The same order holds inside every field filter; unlisted projects go last.
@@ -119,6 +121,10 @@ function renderMatrix(){
       const p=findProject(id);return `<li><button data-ref="${id}"><span>${p.skills[language][n]}<bdi dir="ltr" lang="en">${p.name}</bdi></span>${icon('right','flip')}</button></li>`
     }).join('')}</ul></div>`).join('');
 }
+function renderRoles(){
+  $('roles').innerHTML=roles.map(([en,ar,id])=>{const p=findProject(id);return `<button data-ref="${id}"><small>${tr(en,ar)}</small>
+      <b><bdi dir="ltr" lang="en">${p.name}</bdi>${icon('right','flip')}</b><span>${p.skills[language].join(tr(', ','، '))}</span></button>`}).join('');
+}
 function renderFiles(){
   const fileTypes=[
     [tr('Portfolio PDF','ملف الأعمال'),'Siraj-Portfolio','pdf','A4 · PDF'],
@@ -184,13 +190,13 @@ function renderLanguage(){
   $('language').innerHTML=icon('globe')+'<span lang="'+tr('ar','en')+'">'+tr('العربية','English')+'</span>';
   $('pdf').href='downloads/Siraj-Portfolio-'+tr('EN','AR')+'.pdf';
   $('search').placeholder=tr('Search projects…','ابحث في المشاريع…');
-  renderFields();renderFeatured();renderGallery();renderMatrix();renderFiles();renderStack();setFigure();setPlaying(playing);
+  renderFields();renderFeatured();renderGallery();renderMatrix();renderRoles();renderFiles();renderStack();setFigure();setPlaying(playing);
 }
 $('projects').addEventListener('click',e=>{
   const trigger=e.target.closest('.details');
   if(trigger)openDetail(trigger.closest('[data-id]').dataset.id,trigger);
 });
-for(const id of ['matrix','stack'])$(id).addEventListener('click',e=>{
+for(const id of ['matrix','stack','roles'])$(id).addEventListener('click',e=>{
   const trigger=e.target.closest('[data-ref]');if(trigger)openDetail(trigger.dataset.ref,trigger);
 });
 $('desktopShot').onclick=()=>showShot(false);$('mobileShot').onclick=()=>showShot(true);
