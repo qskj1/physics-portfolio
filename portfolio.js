@@ -190,13 +190,13 @@ function renderLanguage(){
   $('language').innerHTML=icon('globe')+'<span lang="'+tr('ar','en')+'">'+tr('العربية','English')+'</span>';
   $('pdf').href='downloads/Siraj-Portfolio-'+tr('EN','AR')+'.pdf';
   $('search').placeholder=tr('Search projects…','ابحث في المشاريع…');
-  renderFields();renderFeatured();renderGallery();renderMatrix();renderRoles();renderFiles();renderStack();setFigure();setPlaying(playing);
+  renderFields();renderFeatured();renderGallery();renderMatrix();renderRoles();renderFiles();renderStack();setFigure();setPlaying(playing);window.renderCaliper?.();
 }
 $('projects').addEventListener('click',e=>{
   const trigger=e.target.closest('.details');
   if(trigger)openDetail(trigger.closest('[data-id]').dataset.id,trigger);
 });
-for(const id of ['matrix','stack','roles'])$(id).addEventListener('click',e=>{
+for(const id of ['matrix','stack','roles','bench'])$(id).addEventListener('click',e=>{
   const trigger=e.target.closest('[data-ref]');if(trigger)openDetail(trigger.dataset.ref,trigger);
 });
 $('desktopShot').onclick=()=>showShot(false);$('mobileShot').onclick=()=>showShot(true);

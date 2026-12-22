@@ -25,6 +25,7 @@
   <link rel="stylesheet" href="styles.css?v=8">
   <script defer src="catalog.js?v=8"></script>
   <script defer src="portfolio.js?v=8"></script>
+  <script defer src="caliper.js?v=1"></script>
   <script defer src="wave.js?v=5"></script>
   <script defer src="intro.js?v=5"></script>
 </head>
@@ -111,6 +112,21 @@
           </div>
           <div class="more38"><button id="toggleAll" class="btn primary" aria-expanded="false" aria-controls="gallery"></button></div>
         </div>
+      </div>
+    </section>
+    <section id="bench" class="section ruled">
+      <div class="wrap">
+        <h2 data-ar="اقرأ قدمة ذات ورنية">Read a vernier caliper</h2>
+        <p class="sub" data-ar="اسحب الفك أو حرّك المؤشر. العلامة البرتقالية هي موضع تطابق التدريجين.">Drag the jaw or move the slider. The orange mark is where the two scales line up.</p>
+        <div class="benchTop" dir="ltr">
+          <svg id="caliper" viewBox="-84 30 930 288" aria-hidden="true"></svg>
+          <svg id="lens" viewBox="0 0 10 10" aria-hidden="true"></svg>
+        </div>
+        <div class="benchBase">
+          <label class="slide"><span data-ar="فتحة الفكين">Jaw opening</span><input type="range" id="jaw" dir="ltr" min="0" max="40" step="0.05" value="24.35"></label>
+          <dl id="reading"></dl>
+        </div>
+        <button id="benchMore" class="btn secondary" data-ref="Miqyas"></button>
       </div>
     </section>
     <section id="skills" class="section ruled">

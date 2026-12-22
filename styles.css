@@ -218,6 +218,20 @@ html.intro body>:not(.introLayer){visibility:hidden}
 #empty{text-align:center;padding:56px 0 20px}
 #empty h3{margin-bottom:16px}
 
+/* Caliper */
+.benchTop{position:relative;border:1px solid #ffffff26;border-radius:var(--r3);background:linear-gradient(180deg,#0f2234,#0a1826);overflow:hidden}
+#caliper{display:block;width:100%;cursor:grab;touch-action:pan-y}
+#caliper:active{cursor:grabbing}
+#lens{position:absolute;right:14px;bottom:14px;width:clamp(150px,21%,250px);aspect-ratio:1.5;border-radius:var(--r2);border:2px solid #dbe6ee;background:#c9d4dc;pointer-events:none}
+.benchTop text{font:500 13px var(--mono);fill:#15222d}
+.benchBase{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:20px 48px;align-items:center;margin:24px 0}
+.slide{display:grid;gap:4px;font-weight:500}
+.slide input{width:100%;height:44px;accent-color:var(--mint);cursor:pointer}
+#reading{margin:0;display:grid;grid-template-columns:repeat(4,auto);gap:16px 28px;justify-content:space-between}
+#reading dt{font-size:var(--t2);color:var(--muted)}
+#reading dd{margin:4px 0 0;font:500 var(--t4)/1.3 var(--mono)}
+#reading .total dd{color:var(--mint);font-size:var(--lead)}
+
 /* Skills */
 #skills{background:#07131fb3}
 #matrix{overflow:hidden;border-radius:var(--r3);border:1px solid #ffffff26;background:#0a182699}
@@ -308,6 +322,7 @@ li .icon{color:var(--mint)}
   #about .wrap{grid-template-columns:minmax(0,1fr)}
   .start{grid-column:1}
   #files{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .benchBase{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:820px){
   #menu{display:grid;width:44px;padding-inline:0;border-color:transparent;font-size:var(--t4)}
@@ -355,6 +370,8 @@ li .icon{color:var(--mint)}
   .more38 .btn{width:100%}
   #roles{grid-template-columns:minmax(0,1fr)}
   #roles button+button{border-inline-start:0;border-top:1px solid var(--line)}
+  #lens{position:static;display:block;width:100%;aspect-ratio:2;border:0;border-top:1px solid var(--line);border-radius:0}
+  #reading{grid-template-columns:repeat(2,minmax(0,1fr))}
   .contactLinks{flex-direction:column}
   .contactLinks .btn{padding-inline:14px;font-size:var(--t3)}
   dialog{margin:0;inset:0;width:100%;max-width:100%;max-height:100dvh;height:100dvh;border-radius:0;border:0}
