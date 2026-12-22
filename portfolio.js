@@ -143,7 +143,15 @@ function showShot(mobile) {
   $('shot').src=src;$('full').href=src;
   $('shot').alt=current.name+' · '+(mobile?tr('mobile screenshot','لقطة شاشة الجوال'):tr('desktop screenshot','لقطة شاشة الحاسوب'));
 }
+// Each project has its own address, such as #project/Miqyas, so it can be shared and Back closes it.
+const linked=()=>findProject(location.hash.match(/^#project\/(.+)$/)?.[1]);
+function syncAddress(){
+  const p=linked();
+  if(p)openDetail(p.id,document.querySelector(`[data-id="${p.id}"] .details`));
+  else if($('detail').open)$('detail').close();
+}
 function openDetail(id,trigger){
+  if(linked()?.id!==id)history.pushState({opened:true},'','#project/'+id);
   current=findProject(id);origin=trigger;
   $('projectName').textContent=current.name;
   $('category').innerHTML=tag(current.field);
@@ -153,7 +161,7 @@ function openDetail(id,trigger){
   $('launch').href=catalogLink(current);
   $('projectPost').href='downloads/projects/'+(current.release||current.id)+'-'+tr('EN','AR')+'.jpg';
   showShot(matchMedia("(max-width: 560px)").matches);
-  $('detail').showModal();
+  if(!$('detail').open)$('detail').showModal();
   $('detail').scrollTop=0;
   $('projectName').focus({preventScroll:true});
 }
@@ -201,7 +209,12 @@ for(const id of ['matrix','stack','roles','bench'])$(id).addEventListener('click
 });
 $('desktopShot').onclick=()=>showShot(false);$('mobileShot').onclick=()=>showShot(true);
 $('closeDetail').onclick=()=>$('detail').close();
-$('detail').onclose=()=>origin?.focus({preventScroll:true});
+$('detail').onclose=()=>{
+  origin?.focus({preventScroll:true});
+  if(!linked())return;
+  if(history.state?.opened)history.back();else history.replaceState(null,'',location.pathname+location.search);
+};
+addEventListener('popstate',syncAddress);
 $('detail').onclick=e=>{if(e.target===$('detail')){
   const b=e.target.getBoundingClientRect();
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)e.target.close();
@@ -244,7 +257,7 @@ $('language').onclick=()=>{
   if(ref&&scrollY>40)window.scrollBy({top:ref.getBoundingClientRect().top-top,behavior:'instant'});
   spy()
 };
-renderLanguage();spy();window.addEventListener('scroll',spy,{passive:true});
+renderLanguage();spy();if(linked())syncAddress();window.addEventListener('scroll',spy,{passive:true});
 
 // Hero statistics are computed from the catalog.
 const stats={statProjects:projects.length,statFields:new Set(projects.map(p=>p.field)).size,statLanguages:2};
