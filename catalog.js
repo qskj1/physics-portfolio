@@ -176,7 +176,7 @@ const projects = [
     "field": "medical",
     "summary": [
       "Subtract the background from a gamma peak and simulate how count time changes rate uncertainty.",
-      "اطرح الخلفية من قمة في طيف غاما وحاكِ أثر زمن العدّ في لايقين المعدل."
+      "اطرح الخلفية من قمة في طيف غاما وحاكِ أثر زمن العدّ في ارتياب المعدل."
     ],
     "note": [
       "Repeat trials use simulated Poisson counts. A curved background can bias the net estimate.",
@@ -399,8 +399,8 @@ const projects = [
     "featured": false,
     "field": "optics",
     "summary": [
-      "Trace waves across the seabed map off the Farasan Islands and compare paths and travel times.",
-      "تتبّع مسارات الأمواج على خريطة الأعماق قبالة جزر فرسان وقارن أزمنة وصولها."
+      "See how rough the Red Sea got in a year of buoy readings, then trace waves across the seabed off the Farasan Islands.",
+      "اعرف إلى أي ارتفاع وصلت أمواج البحر الأحمر في قراءات عوّامة خلال سنة، ثم تتبّع مسارات الأمواج قبالة جزر فرسان."
     ],
     "note": [
       "The ray model omits currents and tides. It stops at 4 m depth to avoid unresolved shallows, so the endpoint cannot locate breaking waves.",
@@ -470,7 +470,7 @@ const projects = [
       ],
       [
         "تشخيص الانحدار",
-        "عدم اليقين المشترك",
+        "الارتياب المشترك",
         "المعايرة"
       ]
     ],
@@ -484,8 +484,8 @@ const projects = [
     "featured": false,
     "field": "earth",
     "summary": [
-      "Model an exoplanet’s transit and trace the Doppler shift of its host star.",
-      "حاكِ عبور كوكب خارج المجموعة الشمسية وتتبّع انزياح دوبلر في طيف نجمه."
+      "See what is in the sky above AlUla tonight, then model an exoplanet crossing its star.",
+      "شاهد ما يظهر في سماء العلا الليلة، ثم حاكِ عبور كوكب خارج المجموعة الشمسية أمام نجمه."
     ],
     "note": [
       "The transit model uses a circular orbit and a uniformly bright star. It omits limb darkening and observational noise.",
@@ -597,8 +597,8 @@ const projects = [
     "featured": false,
     "field": "energy",
     "summary": [
-      "Trace water, salt and energy through reverse osmosis and compare the model with Jeddah plant data.",
-      "تتبّع الماء والملح والطاقة في التناضح العكسي وقارن النموذج ببيانات منشورة لمحطة جدة."
+      "See which Saudi coast yields more fresh water at the same pressure, then compare the model with Jeddah plant data.",
+      "اعرف أي ساحل سعودي ينتج مياهًا عذبة أكثر عند الضغط نفسه، ثم قارن النموذج ببيانات منشورة لمحطة جدة."
     ],
     "note": [
       "The Jeddah comparison covers the first pass. The model assumes a 2 bar pressure drop, while the published value is 5.7 bar.",
@@ -681,8 +681,8 @@ const projects = [
     "featured": false,
     "field": "data",
     "summary": [
-      "Plan repeated measurements and use mercury lines to check a simulated detector’s calibration.",
-      "خطّط لقياسات متكررة واستخدم خطوط طيف الزئبق للتحقق من معايرة كاشف محاكى."
+      "Find out how sure one reading is, then use mercury lines to check a simulated detector’s calibration.",
+      "اعرف إلى أي حد تثق بقراءة واحدة، ثم استخدم خطوط طيف الزئبق للتحقق من معايرة كاشف محاكى."
     ],
     "note": [
       "The mercury wavelengths come from NIST. Detector readings are simulated and the uncertainty calculation assumes independent inputs.",
@@ -709,8 +709,8 @@ const projects = [
     "featured": false,
     "field": "optics",
     "summary": [
-      "Vary the illuminated width of a diffraction grating to separate two yellow sodium lines.",
-      "غيّر عرض الجزء المضاء من محزوز الحيود لترى متى يمكن فصل خطّي الصوديوم الأصفرين."
+      "Move a lens to bring laser light to a point, then use a grating to separate two yellow sodium lines.",
+      "حرّك عدسة لتجمع ضوء الليزر في نقطة، ثم استخدم محزوز الحيود لفصل خطّي الصوديوم الأصفرين."
     ],
     "note": [
       "The grating model assumes uniform illumination and two equally bright lines. It ignores the intrinsic width of each line.",
@@ -906,8 +906,8 @@ const projects = [
     "featured": false,
     "field": "medical",
     "summary": [
-      "Compare fission power and delayed neutron precursors as a virtual reactor responds to a change.",
-      "قارن تغيّر قدرة الانشطار بتغيّر مخزون سلائف النيوترونات المتأخرة في مفاعل افتراضي."
+      "Move the control rods of a virtual reactor and see how its power and its delayed neutron sources respond.",
+      "حرّك قضبان التحكم في مفاعل افتراضي وشاهد كيف تستجيب قدرته ومصادر النيوترونات المتأخرة."
     ],
     "note": [
       "The transient model treats the core as a single point and combines the precursors into one group. It cannot predict local conditions inside a reactor.",
@@ -995,7 +995,7 @@ const projects = [
     ],
     "note": [
       "The car and cooling load are simulated. Test two lithium-ion cell models against 49 measured pulses held out of the fit.",
-      "السيارة وحمل التكييف افتراضيان. اختبر نموذجين لخلية ليثيوم أيون باستخدام قياسات ٤٩ نبضة استُبعدت من المعايرة."
+      "السيارة وحمل التكييف افتراضيان. اختبر نموذجين لخلية ليثيوم أيون باستخدام قياسات 49 نبضة استُبعدت من المعايرة."
     ],
     "skills": [
       [
