@@ -416,7 +416,7 @@ const a=document.createElement('a');a.href=url;a.download=filename;document.body
 function refresh(){
 let h=document.documentElement;h.lang=ar?'ar':'en';h.dir=ar?'rtl':'ltr'
 document.title=L('QualityScope · Control charts · Siraj Qutb','QualityScope · خرائط الضبط · سراج قطب')
-const glyph=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'
+document.querySelector('meta[name=description]').content=L('See how control limits can hide a real shift, using 217 kilogram calibration checks published by NIST.','شاهد كيف تخفي حدود الضبط تغيّرًا حقيقيًا، باستخدام 217 قراءة معايرة لكتل الكيلوغرام نشرها معهد NIST.');const glyph=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>'
 $('local').textContent=L('العربية','English');$('local').lang=L('ar','en')
 $('openv').innerHTML=glyph('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')+'<span>'+L('Earlier version','النسخة السابقة')+'</span>'
 $('restart').innerHTML=glyph('M3 4v6h6M3 10a9 9 0 1 1 1 7')+'<span>'+L('Reset','إعادة الضبط')+'</span>'
