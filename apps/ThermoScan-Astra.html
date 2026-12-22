@@ -547,7 +547,7 @@ $('sample').innerHTML=cards([[L('Cell centre','مركز الخلية'),num(p.x*4
 const cw=x=>x===8?' خلايا':' خلية'
 $('max').textContent=num(f.max,5)+' K';$('size').innerHTML=L(n+' cells, '+num(f.dx*1000,3)+' mm each',bi(n)+cw(n)+'، عرض كل منها '+bi(num(f.dx*1000,3)+' mm'))
 // The headline's answer and the one main step. All from the solved fields.
-const pct=num(f.out/E0*100,1)+'%',tidy=x=>x>=.1?num(x,2):x.toPrecision(2)
+const pct=num(f.qref/E0*100,1)+'%',tidy=x=>x>=.1?num(x,2):x.toPrecision(2)
 $('heat').innerHTML=L('The slab starts at 100 °C and its left face is held at 20 °C. After '+num(t,2)+' s, '+bi(pct)+' of the heat it can lose has left through that face.','تبدأ حرارة اللوح عند 100 درجة مئوية، ويُثبَّت وجهه الأيسر عند 20 درجة. بعد '+bi(num(t,2)+' s')+' خرج '+bi(pct)+' من الحرارة التي يمكنه فقدها عبر هذا الوجه.')
 $('gapK').textContent=tidy(f.max)+' K'
 $('gapText').innerHTML=L('is the largest gap between this calculation, done in '+n+' cells, and the exact answer','أكبر فرق بين هذا الحساب المقسّم إلى '+bi(n)+cw(n)+' والحل الدقيق')
