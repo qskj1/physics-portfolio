@@ -804,7 +804,7 @@ function fillSI(){
  const r=results[mesh],hz=x=>x*speed/D
  $('wakeHz').textContent=num(hz(r.st),3)+' Hz'
  $('wRate').innerHTML=bi(num(hz(r.st),2))
- $('wRateText').innerHTML=L('pairs of swirls each second, for a '+bi('50 mm')+' cylinder in a thick fluid moving at '+bi(num(speed)+' m/s')+' (Reynolds number '+bi(re)+')','زوج من الدوامات في الثانية، لأسطوانة قطرها '+bi('50 mm')+' في مائع لزج سرعته '+bi(num(speed)+' m/s')+' (عدد رينولدز '+bi(re)+')')
+ $('wRateText').innerHTML=L('pairs of swirls each second in this simulation, for a '+bi('50 mm')+' cylinder in a thick fluid moving at '+bi(num(speed)+' m/s')+' (Reynolds number '+bi(re)+')','زوج من الدوامات في الثانية في هذه المحاكاة، لأسطوانة قطرها '+bi('50 mm')+' في مائع لزج سرعته '+bi(num(speed)+' m/s')+' (عدد رينولدز '+bi(re)+')')
  $('wSpeed').textContent=num(speed)+' m/s'
  $('wNu').textContent='ν = '+num(D*speed/re*1e6,1)+' mm²/s'
  $('timeSI').textContent='t = '+num((t0+idx*dt)*D/speed,3)+' s'
