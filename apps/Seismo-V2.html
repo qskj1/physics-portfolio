@@ -598,7 +598,7 @@ html[lang=ar] #bar .navbutton{gap:6px}
 :root{--folio:32px}h1,h2{text-wrap:balance}
 .ask h1{font-size:23px;line-height:1.25;font-weight:800;letter-spacing:-.6px}.ask p{font-size:13.5px;line-height:1.55;color:#b8c9da;margin:7px 0 12px}
 .ask.railblock{border-bottom:1px solid var(--line);padding-block:18px 16px}.try{border-color:#3b8f86;color:var(--mint);min-height:44px}
-.railtitle h2{font-size:16px;font-weight:800}.asked{max-width:74ch;margin-top:8px;font-size:15px;line-height:1.6;color:#b8c9da}.asked b{color:var(--mint);font-weight:700}
+.daterow input:focus,.daterow input:focus-within{outline:2px solid var(--mint);outline-offset:2px}.railtitle h2{font-size:16px;font-weight:800}.asked{max-width:74ch;margin-top:8px;font-size:15px;line-height:1.6;color:#b8c9da}.asked b{color:var(--mint);font-weight:700}
 .pageheading{align-items:flex-start}button{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 sub,sup,small{font-size:max(12px,.78em)!important}.mapcontrols button{width:44px;height:44px}.railfoot button{text-align:start}#catalogPanel{padding-top:16px}#filters{margin-top:14px;gap:13px}
 @media(min-width:861px){html[data-v2-lab="Seismo"] body #explore{height:calc(100dvh - var(--bar) - var(--v2dh,44px) - var(--folio))}#eventblock{min-height:270px;flex:1 0 270px}}
@@ -1317,7 +1317,7 @@ window.SEISMO_EARTH={admin:unpackLines([[-124759,48494,442,-126,312,-88,420,-67,
 (() => {
 'use strict';
 // ak135 travel-time version. Kennett, Engdahl & Buland (1995)
-// https://rses.anu.edu.au/seismology/ak135/ak135t.html
+// https://auspass.edu.au/research/ak135/ak135t.html
 // [depth in km, Vp in km/s, Vs in km/s], repeated depths mark a boundary.
 const model = [[0,5.8,3.46],
 [20,5.8,3.46],
@@ -1672,7 +1672,7 @@ const resetIcon='<svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="tr
 function mountWaves(host,ar){
   const s=waveState, L=(en,arabic)=>ar?arabic:en;
   const link=(url,txt)=>`<a href="${url}" target="_blank" rel="noopener">${txt}</a>`;
-  const ak=link('https://rses.anu.edu.au/seismology/ak135/ak135t.html','Kennett et al. · ak135');
+  const ak=link('https://auspass.edu.au/research/ak135/ak135t.html','Kennett et al. · ak135');
   const usgs=link('https://www.usgs.gov/media/images/shadowzonegif',L('USGS shadow zone','منطقة الظل · USGS'));
   const body=link('https://www.usgs.gov/media/images/p-waves-and-s-waves-crust',L('USGS body waves','الموجات الجسمية · USGS'));
   const iaspei=link('https://isc.ac.uk/standards/phases/',L('IASPEI phase names','تسميات الأطوار · IASPEI'));
