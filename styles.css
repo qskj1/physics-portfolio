@@ -171,6 +171,7 @@ html.intro body>:not(.introLayer){visibility:hidden}
 
 /* All projects */
 #archive{margin-top:clamp(80px,10vw,140px);scroll-margin-top:calc(var(--header) + 24px)}
+#allTitle{outline:none}
 #archive h2{display:flex;gap:16px;align-items:center;font-size:var(--h3)}
 #count{font:600 var(--t3)/1.7 var(--mono);min-width:44px;text-align:center;padding:1px 10px;border-radius:var(--r2);background:#5ef2d21c;color:var(--mint)}
 .tools{gap:12px}
