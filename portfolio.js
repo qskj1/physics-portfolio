@@ -45,7 +45,7 @@ const skillRows={
 // striking visuals with calibration and quality work. The rest are mixed by field and look.
 // The same order holds inside every field filter; unlisted projects go last.
 const FEATURED=8;
-const showcase=["LaserLab","Miqyas","Genesis","QualityScope","HydroLab","MicroscopyLab","RadSafe","MaterialsLab","DataPhys","AutoPhys","SensorLab","NuclearPower","Project-Infinity","SemiFab","ClimateLab","PetroPhys","AcceleratorLab","Spectra","SpaceLab","CoolTech","WaveLab","GeoMag","CryoLab","FluidLab","Seismo","BioPhys","AtmoLab","OptiBench","AstroSky","GridSim","MotionLab","Madar","MedPhys","NanoLab","ElectroLab","AcoustiLab","DesalLab","ThermoScan"];
+const showcase=["Genesis","Miqyas","LaserLab","QualityScope","HydroLab","MicroscopyLab","RadSafe","MaterialsLab","DataPhys","AutoPhys","SensorLab","NuclearPower","Project-Infinity","SemiFab","ClimateLab","PetroPhys","AcceleratorLab","Spectra","SpaceLab","CoolTech","WaveLab","GeoMag","CryoLab","FluidLab","Seismo","BioPhys","AtmoLab","OptiBench","AstroSky","GridSim","MotionLab","Madar","MedPhys","NanoLab","ElectroLab","AcoustiLab","DesalLab","ThermoScan"];
 const place=p=>{const i=showcase.indexOf(p.id);return i<0?showcase.length:i};
 projects.sort((a,b)=>place(a)-place(b));
 projects.forEach((p,i)=>p.featured=i<FEATURED);
