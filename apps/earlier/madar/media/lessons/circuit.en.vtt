@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.405 --> 00:00:05.285
+In this circuit the battery drives one current through both resistors in series.
+
+00:00:05.930 --> 00:00:09.740
+Two equal resistors share the supply voltage equally.
+
+00:00:10.480 --> 00:00:14.985
+Double the second resistance and it takes twice the voltage drop of the first,
+
+00:00:15.415 --> 00:00:17.450
+while the current through both falls.

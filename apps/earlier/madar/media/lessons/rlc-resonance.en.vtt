@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.320 --> 00:00:02.958
+Sweep the drive frequency of a series circuit
+
+00:00:02.958 --> 00:00:06.900
+containing a resistor, an inductor, and a capacitor.
+
+00:00:07.710 --> 00:00:10.730
+At resonance the two reactances cancel
+
+00:00:11.150 --> 00:00:14.655
+and the current reaches its peak for a fixed supply voltage.
+
+00:00:15.240 --> 00:00:19.490
+Above resonance the coil dominates and the voltage leads the current.
