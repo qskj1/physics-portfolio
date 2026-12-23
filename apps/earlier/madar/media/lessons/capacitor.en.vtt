@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.335 --> 00:00:03.148
+Connect an empty capacitor to a steady supply
+
+00:00:03.148 --> 00:00:05.745
+through a resistor and start the clock.
+
+00:00:06.350 --> 00:00:08.000
+After one time constant
+
+00:00:08.440 --> 00:00:12.740
+the capacitor has reached about sixty three percent of the supply voltage.
+
+00:00:13.450 --> 00:00:17.265
+Wait another time constant and the voltage rises again,
+
+00:00:17.595 --> 00:00:19.215
+but by a smaller amount.
