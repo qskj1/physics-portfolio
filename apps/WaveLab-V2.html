@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f5f8fa">
-<meta name="description" content="Explore wind seas, wave dispersion and coastal engineering on the Red Sea and Arabian Gulf. مختبر الأمواج">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
-<title>WaveLab · Ocean &amp; Coastal Waves Lab</title>
+<title>WaveLab · Red Sea wave lab · Siraj Qutb</title>
+<meta name="description" content="How rough can the Red Sea get? Read a year of real wave records from a KAUST buoy off Thuwal, Saudi Arabia, then try twelve more wave experiments.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WaveLab · Red Sea wave lab · Siraj Qutb">
+<meta property="og:description" content="How rough can the Red Sea get? Read a year of real wave records from a KAUST buoy off Thuwal, Saudi Arabia, then try twelve more wave experiments.">
+<meta property="og:url" content="https://qskj1.github.io/physics-portfolio/apps/WaveLab-V2.html">
+<meta property="og:image" content="https://qskj1.github.io/physics-portfolio/downloads/projects/WaveLab-V2-EN.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>(()=>{const h=document.documentElement,m=document.querySelector("meta[name=description]"),d=["How rough can the Red Sea get? Read a year of real wave records from a KAUST buoy off Thuwal, Saudi Arabia, then try twelve more wave experiments.", "إلى أي ارتفاع تصل أمواج البحر الأحمر؟ اقرأ سجل سنة كاملة من عوّامة كاوست قبالة ثول، ثم جرّب اثنتي عشرة تجربة أخرى عن الأمواج."],f=()=>m.content=d[+h.lang.startsWith("ar")];new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]});f()})()</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23008580'/%3E%3Cpath d='M5 19Q13 11 20 18T35 17M5 26Q13 18 20 25T35 24' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
 <style>@font-face {
   font-family: Manrope;
@@ -2577,13 +2584,39 @@ body:has(#slides[open]) {
   }
 }
 </style>
+<style id="folio-style">
+.folio{position:relative;z-index:3;height:32px;padding-inline:var(--folio-pad,16px);background:#f5f8fa}
+.folio a{display:flex;align-items:center;gap:6px;position:relative;height:32px;font:600 13px/1 "IBM Plex Sans Arabic",system-ui,sans-serif;letter-spacing:0;text-decoration:none;color:#3c5566;width:max-content}
+.folio a:before{content:"";position:absolute;inset:0 -8px -12px}
+.folio svg{width:14px;height:14px;flex:none}
+.folio a:hover{text-decoration:underline;text-underline-offset:3px}
+.folio a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.folio .ar,html:lang(ar) .folio .en{display:none}html:lang(ar) .folio .ar{display:inline}
+html[dir=rtl] .folio svg{transform:scaleX(-1)}
+@media print{.folio{display:none}}
+</style><style>
+.folio{--folio-pad:max(16px,calc(50vw - 757px))}
+#lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 44px;align-items:start;margin:4px 0 20px}#lead[hidden]{display:none}
+#lead h1{font-size:clamp(27px,2.5vw,36px);line-height:1.18;letter-spacing:-.03em;margin:0 0 8px;color:#0f3448;text-wrap:balance}#lead p{margin:0;font-size:16px;line-height:1.6;color:#3c5566;max-width:62ch}
+.lead-side{display:grid;gap:10px}.lead-stat{display:flex;align-items:center;gap:14px}.lead-stat b{font-size:36px;line-height:1.1;font-weight:800;letter-spacing:-.03em;color:#007d78;white-space:nowrap}.lead-stat span{font-size:15px;font-weight:600;line-height:1.45;color:#0f3448}#lead .lead-note{font-size:14px}
+.lead-actions{display:flex;gap:10px;flex-wrap:wrap}.lead-actions button{min-height:48px;padding:0 18px;border-radius:9px;font-size:15px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1 1 auto}#leadSea{border:1px solid #b9ccd4;background:#fff;color:#0f3448}#leadSea .ic,#leadSea svg{width:20px;height:20px;color:#007d78}
+.actions .primary#export{background:#fff;color:#0f3448;border:1px solid #b9ccd4}.actions .primary#export:hover{background:#eef4f6}
+[lang=ar] #lead h1{letter-spacing:0;line-height:1.4}
+#badge,.legend-item,#view button,.short,.navgroup h3,.bounds,.readout p{font-size:12px!important}
+@media(max-width:1179px),(pointer:coarse){
+ button,select,.segment button,#lighting button,#expand,#play,#speed,#view button,#export,#language,#guide,.mobile-nav button,summary,#reset,.compare-start,.navgroup button,a[target]{min-height:44px!important;min-width:44px}#play{width:44px;height:44px}#expand{width:44px;height:44px}
+ input[type=range]{height:44px!important;margin:-11px 0!important}a[target]{display:inline-flex;align-items:center}
+}
+@media(max-width:800px){#lead{grid-template-columns:minmax(0,1fr);margin:2px 0 14px;padding-inline:4px}#lead p{font-size:15px}#lead h1{font-size:26px}select{font-size:16px!important}.actions button,.actions .primary{padding:0 7px}}
+</style>
 </head>
 <body>
+<div class="folio"><a href="../index.html#project/WaveLab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg><span class="en" lang="en" dir="ltr">Siraj Qutb · Portfolio</span><span class="ar" lang="ar" dir="rtl">سراج قطب · ملف الأعمال</span></a></div>
 <header>
  <div class="wrap header-inner">
   <div class="brand">
    <svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#00978d" d="M0 24C8 10 17 3 28 5c6 1 12 6 16 4-5 7-12 6-18 5C17 12 9 16 0 24Z"/><path fill="#007d83" d="M0 30c8-9 18-16 28-12 7 3 11 4 20-2-5 9-13 13-22 9-8-4-15-2-26 5Z"/><path fill="#104866" d="M2 36c7-8 14-10 22-7 8 3 15 3 21-1-8 10-16 10-23 7-7-3-12-3-20 1Z"/></svg>
-   <strong id="name" dir="ltr">WaveLab</strong><b class="version" dir="ltr">V2</b><span id="tagline"></span>
+   <strong id="name" dir="ltr">WaveLab</strong><span id="tagline"></span>
   </div>
   <div class="actions">
    <button id="guide"></button><i class="divider"></i><button id="language"></button>
@@ -2594,6 +2627,7 @@ body:has(#slides[open]) {
 <div class="wrap workspace">
 <nav class="rail"><div class="mobile-nav"><button id="all" aria-expanded="false" aria-controls="nav"></button><button id="prevLab"></button><button id="nextLab"></button></div><div id="nav"></div></nav>
 <main>
+ <section id="lead" hidden></section>
  <div id="demo" hidden></div>
  <section class="main-grid">
   <div class="stage" id="stage">
@@ -2620,7 +2654,7 @@ body:has(#slides[open]) {
 <dialog id="slides" aria-labelledby="slideTitle"></dialog>
 <dialog id="studio" aria-labelledby="studioTitle"></dialog>
 <div id="toast" role="status" hidden></div>
-<noscript>WaveLab requires JavaScript. يتطلب تشغيل مختبر الأمواج تفعيل جافاسكربت.</noscript>
+<noscript>WaveLab requires JavaScript. يتطلب تشغيل WaveLab تفعيل جافاسكربت.</noscript>
 <script>
 'use strict';
 const icons={"waves":"<path d=\"M2 12q2.5 2 5 0t5 0 5 0 5 0\" />\n  <path d=\"M2 19q2.5 2 5 0t5 0 5 0 5 0\" />\n  <path d=\"M2 5q2.5 2 5 0t5 0 5 0 5 0\" />","wind":"<path d=\"M12.8 19.6A2 2 0 1 0 14 16H2\" />\n  <path d=\"M17.5 8a2.5 2.5 0 1 1 2 4H2\" />\n  <path d=\"M9.8 4.4A2 2 0 1 1 11 8H2\" />","arrow-down-to-line":"<path d=\"M12 17V3\" />\n  <path d=\"m6 11 6 6 6-6\" />\n  <path d=\"M19 21H5\" />","arrow-down-up":"<path d=\"m3 16 4 4 4-4\" />\n  <path d=\"M7 20V4\" />\n  <path d=\"m21 8-4-4-4 4\" />\n  <path d=\"M17 4v16\" />","ruler":"<path d=\"M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z\" />\n  <path d=\"m14.5 12.5 2-2\" />\n  <path d=\"m11.5 9.5 2-2\" />\n  <path d=\"m8.5 6.5 2-2\" />\n  <path d=\"m17.5 15.5 2-2\" />","move-horizontal":"<path d=\"m18 8 4 4-4 4\" />\n  <path d=\"M2 12h20\" />\n  <path d=\"m6 8-4 4 4 4\" />","timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" />\n  <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" />\n  <circle cx=\"12\" cy=\"14\" r=\"8\" />","zap":"<path d=\"M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z\" />","activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\" />","chart-spline":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />\n  <path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\" />","chart-line":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />\n  <path d=\"m19 9-5 5-4-4-3 3\" />","chart-no-axes-combined":"<path d=\"M12 16v5\" />\n  <path d=\"M16 14.639V21\" />\n  <path d=\"M20 10.656V21\" />\n  <path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\" />\n  <path d=\"M4 18.463V21\" />\n  <path d=\"M8 14.656V21\" />","circle-play":"<path d=\"M9 9.003a1 1 0 0 1 1.517-.859l4.997 2.997a1 1 0 0 1 0 1.718l-4.997 2.997A1 1 0 0 1 9 14.996z\" />\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />","play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\" />","pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" />\n  <rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\" />","rotate-ccw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" />\n  <path d=\"M3 3v5h5\" />","maximize":"<path d=\"M8 3H5a2 2 0 0 0-2 2v3\" />\n  <path d=\"M21 8V5a2 2 0 0 0-2-2h-3\" />\n  <path d=\"M3 16v3a2 2 0 0 0 2 2h3\" />\n  <path d=\"M16 21h3a2 2 0 0 0 2-2v-3\" />","minimize":"<path d=\"M8 3v3a2 2 0 0 1-2 2H3\" />\n  <path d=\"M21 8h-3a2 2 0 0 1-2-2V3\" />\n  <path d=\"M3 16h3a2 2 0 0 1 2 2v3\" />\n  <path d=\"M16 21v-3a2 2 0 0 1 2-2h3\" />","globe":"<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20\" />\n  <path d=\"M2 12h20\" />","languages":"<path d=\"m5 8 6 6\" />\n  <path d=\"m4 14 6-6 2-3\" />\n  <path d=\"M2 5h12\" />\n  <path d=\"M7 2h1\" />\n  <path d=\"m22 22-5-10-5 10\" />\n  <path d=\"M14 18h6\" />","download":"<path d=\"M12 15V3\" />\n  <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" />\n  <path d=\"m7 10 5 5 5-5\" />","chevron-down":"<path d=\"m6 9 6 6 6-6\" />","chevron-up":"<path d=\"m18 15-6-6-6 6\" />","chevron-right":"<path d=\"m9 18 6-6-6-6\" />","chevron-left":"<path d=\"m15 18-6-6 6-6\" />","circle-help":"<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" />\n  <path d=\"M12 17h.01\" />","circle-question-mark":"<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5\" />\n  <path d=\"M12 17h.01\" />","info":"<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 16v-4\" />\n  <path d=\"M12 8h.01\" />","book-open":"<path d=\"M12 5v16\" />\n  <path d=\"M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z\" />","file-text":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\" />\n  <path d=\"M14 2v5a1 1 0 0 0 1 1h5\" />\n  <path d=\"M10 9H8\" />\n  <path d=\"M16 13H8\" />\n  <path d=\"M16 17H8\" />","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\" />\n  <circle cx=\"9\" cy=\"9\" r=\"2\" />\n  <path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\" />","table-2":"<path d=\"M3 9h18\" />\n  <path d=\"M9 3v18\" />\n  <rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\" />","check":"<path d=\"M20 6 9 17l-5-5\" />","x":"<path d=\"M18 6 6 18\" />\n  <path d=\"m6 6 12 12\" />","navigation":"<path d=\"M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z\" />","compass":"<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z\" />","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\" />\n  <circle cx=\"12\" cy=\"10\" r=\"3\" />","sun-moon":"<path d=\"M12 2v2\" />\n  <path d=\"M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715\" />\n  <path d=\"M16 12a4 4 0 0 0-4-4\" />\n  <path d=\"m19 5-1.256 1.256\" />\n  <path d=\"M20 12h2\" />","moon-star":"<path d=\"M18 5h4\" />\n  <path d=\"M20 3v4\" />\n  <path d=\"M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401\" />","waves-arrow-up":"<path d=\"M12 3v6\" />\n  <path d=\"M2 14c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" />\n  <path d=\"M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" />\n  <path d=\"m9 6 3-3 3 3\" />","waves-ladder":"<path d=\"M19 5a2 2 0 0 0-2 2v11\" />\n  <path d=\"M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" />\n  <path d=\"M7 13h10\" />\n  <path d=\"M7 9h10\" />\n  <path d=\"M9 5a2 2 0 0 0-2 2v11\" />","ship":"<path d=\"M12 2v2\" />\n  <path d=\"M12 9.189V13\" />\n  <path d=\"M19 12V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6\" />\n  <path d=\"M19.38 19A11.6 11.6 0 0 0 21 13l-8.188-3.639a2 2 0 0 0-1.624 0L3 13.001a11.6 11.6 0 0 0 2.81 7.76\" />\n  <path d=\"M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" />","mountain":"<path d=\"M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z\" />","mountain-snow":"<path d=\"m4.557 12.585 3.161 3.1a1 1 0 0 0 1.475-.082l1.835-2.248a1 1 0 0 1 1.49-.068l1.407 1.438a1 1 0 0 0 1.347.076l3.821-3.114\" />\n  <path d=\"M9.895 2.553a1 1 0 0 0-1.777-.021l-.06.135-6 17A1 1 0 0 0 3.001 21h18a1 1 0 0 0 .941-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z\" />","fish":"<path d=\"M6.5 12c.94-3.46 4.94-6 8.5-6s6.06 2.54 7 6c-.94 3.47-3.44 6-7 6s-7.56-2.53-8.5-6\" />\n  <path d=\"M18 12v.5\" />\n  <path d=\"M16 17.93a9.77 9.77 0 0 1 0-11.86\" />\n  <path d=\"M7 10.67C7 8 5.58 5.97 2.73 5.5c-1 1.5-1 5 .23 6.5-1.24 1.5-1.24 5-.23 6.5C5.58 18.03 7 16 7 13.33\" />\n  <path d=\"M10.46 7.26C10.2 5.88 9.17 4.24 8 3h5.8a2 2 0 0 1 1.98 1.67l.23 1.4\" />\n  <path d=\"m16.01 17.93-.23 1.4A2 2 0 0 1 13.8 21H9.5a5.96 5.96 0 0 0 1.49-3.98\" />","shell":"<path d=\"M14 11a2 2 0 1 1-4 0 4 4 0 0 1 8 0 6 6 0 0 1-12 0 8 8 0 0 1 16 0 10 10 0 1 1-20 0 11.93 11.93 0 0 1 2.42-7.22 2 2 0 1 1 3.16 2.44\" />","sprout":"<path d=\"M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3\" />\n  <path d=\"M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4\" />\n  <path d=\"M5 21h14\" />","anchor":"<path d=\"M12 6v16\" />\n  <path d=\"m19 13 2-1a9 9 0 0 1-18 0l2 1\" />\n  <path d=\"M9 11h6\" />\n  <circle cx=\"12\" cy=\"4\" r=\"2\" />","umbrella":"<path d=\"M12 13v7a2 2 0 0 0 4 0\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z\" />","umbrella-off":"<path d=\"M12 13v7a2 2 0 0 0 4 0\" />\n  <path d=\"M12 2v2\" />\n  <path d=\"M18.656 13h2.336a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-12.07-7.51\" />\n  <path d=\"m2 2 20 20\" />\n  <path d=\"M5.961 5.957a10.28 10.28 0 0 0-3.922 5.769A1 1 0 0 0 3 13h10\" />","landmark":"<path d=\"M10 18v-7\" />\n  <path d=\"M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z\" />\n  <path d=\"M14 18v-7\" />\n  <path d=\"M18 18v-7\" />\n  <path d=\"M3 22h18\" />\n  <path d=\"M6 18v-7\" />","dam":"<path d=\"M11 11.31c1.17.56 1.54 1.69 3.5 1.69 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" />\n  <path d=\"M11.75 18c.35.5 1.45 1 2.75 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\" />\n  <path d=\"M2 10h4\" />\n  <path d=\"M2 14h4\" />\n  <path d=\"M2 18h4\" />\n  <path d=\"M2 6h4\" />\n  <path d=\"M7 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1L10 4a1 1 0 0 0-1-1z\" />","shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />","shield-check":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\" />\n  <path d=\"m9 12 2 2 4-4\" />","construction":"<rect x=\"2\" y=\"6\" width=\"20\" height=\"8\" rx=\"1\" />\n  <path d=\"M17 14v7\" />\n  <path d=\"M7 14v7\" />\n  <path d=\"M17 3v3\" />\n  <path d=\"M7 3v3\" />\n  <path d=\"M10 14 2.3 6.3\" />\n  <path d=\"m14 6 7.7 7.7\" />\n  <path d=\"m8 6 8 8\" />","lightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" />\n  <path d=\"M9 18h6\" />\n  <path d=\"M10 22h4\" />","flask-conical":"<path d=\"M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2\" />\n  <path d=\"M6.453 15h11.094\" />\n  <path d=\"M8.5 2h7\" />","microscope":"<path d=\"M6 18h8\" />\n  <path d=\"M3 22h18\" />\n  <path d=\"M14 22a7 7 0 1 0 0-14h-1\" />\n  <path d=\"M9 14h2\" />\n  <path d=\"M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z\" />\n  <path d=\"M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\" />","gauge":"<path d=\"m12 14 4-4\" />\n  <path d=\"M3.34 19a10 10 0 1 1 17.32 0\" />","clock-3":"<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"M12 6v6h4\" />","triangle-alert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" />","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />","layers-2":"<path d=\"M13 13.74a2 2 0 0 1-2 0L2.5 8.87a1 1 0 0 1 0-1.74L11 2.26a2 2 0 0 1 2 0l8.5 4.87a1 1 0 0 1 0 1.74z\" />\n  <path d=\"m20 14.285 1.5.845a1 1 0 0 1 0 1.74L13 21.74a2 2 0 0 1-2 0l-8.5-4.87a1 1 0 0 1 0-1.74l1.5-.845\" />","layers-3":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\" />\n  <path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\" />\n  <path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\" />","dot":"<circle cx=\"12\" cy=\"12\" r=\"1\" />","external-link":"<path d=\"M15 3h6v6\" />\n  <path d=\"M10 14 21 3\" />\n  <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" />","arrow-up-right":"<path d=\"M7 7h10v10\" />\n  <path d=\"M7 17 17 7\" />","arrow-right":"<path d=\"M5 12h14\" />\n  <path d=\"m12 5 7 7-7 7\" />","arrow-left":"<path d=\"m12 19-7-7 7-7\" />\n  <path d=\"M19 12H5\" />","menu":"<path d=\"M4 5h16\" />\n  <path d=\"M4 12h16\" />\n  <path d=\"M4 19h16\" />","ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\" />\n  <circle cx=\"19\" cy=\"12\" r=\"1\" />\n  <circle cx=\"5\" cy=\"12\" r=\"1\" />","settings-2":"<path d=\"M14 17H5\" />\n  <path d=\"M19 7h-9\" />\n  <circle cx=\"17\" cy=\"17\" r=\"3\" />\n  <circle cx=\"7\" cy=\"7\" r=\"3\" />","sliders-horizontal":"<path d=\"M10 5H3\" />\n  <path d=\"M12 19H3\" />\n  <path d=\"M14 3v4\" />\n  <path d=\"M16 17v4\" />\n  <path d=\"M21 12h-9\" />\n  <path d=\"M21 19h-5\" />\n  <path d=\"M21 5h-7\" />\n  <path d=\"M8 10v4\" />\n  <path d=\"M8 12H3\" />","view":"<path d=\"M21 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2\" />\n  <path d=\"M21 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2\" />\n  <circle cx=\"12\" cy=\"12\" r=\"1\" />\n  <path d=\"M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0\" />","scan-line":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" />\n  <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" />\n  <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" />\n  <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />\n  <path d=\"M7 12h10\" />","box":"<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\" />\n  <path d=\"m3.3 7 8.7 5 8.7-5\" />\n  <path d=\"M12 22V12\" />","audio-waveform":"<path d=\"M2 13a2 2 0 0 0 2-2V7a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0V4a2 2 0 0 1 4 0v13a2 2 0 0 0 4 0v-4a2 2 0 0 1 2-2\" />","circle-dot":"<circle cx=\"12\" cy=\"12\" r=\"1\" />\n  <circle cx=\"12\" cy=\"12\" r=\"10\" />","crosshair":"<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <line x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\" />\n  <line x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\" />\n  <line x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\" />\n  <line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\" />","align-horizontal-space-between":"<rect width=\"6\" height=\"14\" x=\"3\" y=\"5\" rx=\"2\" />\n  <rect width=\"6\" height=\"10\" x=\"15\" y=\"7\" rx=\"2\" />\n  <path d=\"M3 2v20\" />\n  <path d=\"M21 2v20\" />","move-vertical":"<path d=\"M12 2v20\" />\n  <path d=\"m8 18 4 4 4-4\" />\n  <path d=\"m8 6 4-4 4 4\" />","route":"<path d=\"M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15\" />\n  <circle cx=\"18\" cy=\"19\" r=\"3\" />\n  <circle cx=\"6\" cy=\"5\" r=\"3\" />","wind-arrow-down":"<path d=\"M11 3v6\" />\n  <path d=\"M12.8 20.6A2 2 0 1 0 14 17H2\" />\n  <path d=\"M17.5 9a2.5 2.5 0 1 1 2 4H2\" />\n  <path d=\"m8 6 3 3 3-3\" />","list":"<path d=\"M3 5h.01\" />\n  <path d=\"M3 12h.01\" />\n  <path d=\"M3 19h.01\" />\n  <path d=\"M8 5h13\" />\n  <path d=\"M8 12h13\" />\n  <path d=\"M8 19h13\" />","list-filter":"<path d=\"M2 5h20\" />\n  <path d=\"M6 12h12\" />\n  <path d=\"M9 19h6\" />","equal":"<line x1=\"5\" x2=\"19\" y1=\"9\" y2=\"9\" />\n  <line x1=\"5\" x2=\"19\" y1=\"15\" y2=\"15\" />","radius":"<path d=\"M20.34 17.52a10 10 0 1 0-2.82 2.82\" />\n  <circle cx=\"19\" cy=\"19\" r=\"2\" />\n  <path d=\"m13.41 13.41 4.18 4.18\" />\n  <circle cx=\"12\" cy=\"12\" r=\"2\" />","orbit":"<path d=\"M20.341 6.484A10 10 0 0 1 10.266 21.85\" />\n  <path d=\"M3.659 17.516A10 10 0 0 1 13.74 2.152\" />\n  <circle cx=\"12\" cy=\"12\" r=\"3\" />\n  <circle cx=\"19\" cy=\"5\" r=\"2\" />\n  <circle cx=\"5\" cy=\"19\" r=\"2\" />","focus":"<circle cx=\"12\" cy=\"12\" r=\"3\" />\n  <path d=\"M3 7V5a2 2 0 0 1 2-2h2\" />\n  <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" />\n  <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" />\n  <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" />","square-dashed-mouse-pointer":"<path d=\"M12.034 12.681a.498.498 0 0 1 .647-.647l9 3.5a.5.5 0 0 1-.033.943l-3.444 1.068a1 1 0 0 0-.66.66l-1.067 3.443a.5.5 0 0 1-.943.033z\" />\n  <path d=\"M5 3a2 2 0 0 0-2 2\" />\n  <path d=\"M19 3a2 2 0 0 1 2 2\" />\n  <path d=\"M5 21a2 2 0 0 1-2-2\" />\n  <path d=\"M9 3h1\" />\n  <path d=\"M9 21h2\" />\n  <path d=\"M14 3h1\" />\n  <path d=\"M3 9v1\" />\n  <path d=\"M21 9v2\" />\n  <path d=\"M3 14v1\" />","chart-area":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />\n  <path d=\"M7 11.207a.5.5 0 0 1 .146-.353l2-2a.5.5 0 0 1 .708 0l3.292 3.292a.5.5 0 0 0 .708 0l4.292-4.292a.5.5 0 0 1 .854.353V16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z\" />","chart-column":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\" />\n  <path d=\"M18 17V9\" />\n  <path d=\"M13 17V5\" />\n  <path d=\"M8 17v-3\" />","battery-charging":"<path d=\"m11 7-3 5h4l-3 5\" />\n  <path d=\"M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935\" />\n  <path d=\"M22 14v-4\" />\n  <path d=\"M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936\" />","cable":"<path d=\"M17 19a1 1 0 0 1-1-1v-2a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2a1 1 0 0 1-1 1z\" />\n  <path d=\"M17 21v-2\" />\n  <path d=\"M19 14V6.5a1 1 0 0 0-7 0v11a1 1 0 0 1-7 0V10\" />\n  <path d=\"M21 21v-2\" />\n  <path d=\"M3 5V3\" />\n  <path d=\"M4 10a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2z\" />\n  <path d=\"M7 5V3\" />","tower-control":"<path d=\"M18.2 12.27 20 6H4l1.8 6.27a1 1 0 0 0 .95.73h10.5a1 1 0 0 0 .96-.73Z\" />\n  <path d=\"M8 13v9\" />\n  <path d=\"M16 22v-9\" />\n  <path d=\"m9 6 1 7\" />\n  <path d=\"m15 6-1 7\" />\n  <path d=\"M12 6V2\" />\n  <path d=\"M13 2h-2\" />","map":"<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\" />\n  <path d=\"M15 5.764v15\" />\n  <path d=\"M9 3.236v15\" />","life-buoy":"<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <path d=\"m4.93 4.93 4.24 4.24\" />\n  <path d=\"m14.83 9.17 4.24-4.24\" />\n  <path d=\"m14.83 14.83 4.24 4.24\" />\n  <path d=\"m9.17 14.83-4.24 4.24\" />\n  <circle cx=\"12\" cy=\"12\" r=\"4\" />","book-text":"<path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\" />\n  <path d=\"M8 11h8\" />\n  <path d=\"M8 7h6\" />","circle-pause":"<circle cx=\"12\" cy=\"12\" r=\"10\" />\n  <line x1=\"10\" x2=\"10\" y1=\"15\" y2=\"9\" />\n  <line x1=\"14\" x2=\"14\" y1=\"15\" y2=\"9\" />","flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\" />","goal":"<path d=\"M12 13V2l8 4-8 4\" />\n  <path d=\"M20.561 10.222a9 9 0 1 1-12.55-5.29\" />\n  <path d=\"M8.002 9.997a5 5 0 1 0 8.9 2.02\" />"};
@@ -4422,7 +4456,7 @@ const icons={"waves":"<path d=\"M2 12q2.5 2 5 0t5 0 5 0 5 0\" />\n  <path d=\"M2
     if (document.fonts) {
       const fonts = ['400 24px Manrope', '600 24px Manrope', '700 24px Manrope', '800 24px Manrope'];
       if (ar) fonts.push('400 24px PlexArabic', '600 24px PlexArabic');
-      await Promise.allSettled(fonts.map((f) => document.fonts.load(f, 'WaveLab مختبر الأمواج')));
+      await Promise.allSettled(fonts.map((f) => document.fonts.load(f, 'WaveLab مختبر')));
     }
     const hasArabic = (str) => /[\u0600-\u06ff\u0750-\u077f]/.test(str);
     function font(str, size, weight) {
@@ -4476,14 +4510,14 @@ const icons={"waves":"<path d=\"M2 12q2.5 2 5 0t5 0 5 0 5 0\" />\n  <path d=\"M2
       c.fillStyle = '#104866';
       c.fill(new Path2D('M2 36c7-8 14-10 22-7 8 3 15 3 21-1-8 10-16 10-23 7-7-3-12-3-20 1Z'));
       c.restore();
-      label(t('WaveLab', 'مختبر الأمواج'), margin + 73, y, 480, 37, 800);
+      label('WaveLab', margin + 73, y, 480, 37, 800);
       const time = s.static ? t('Published data', 'بيانات منشورة') : seconds(s.time);
       font(time, 26, 700);
       const timeWidth = Math.ceil(c.measureText(time).width) + 4;
       label(time, W - margin - timeWidth, y, timeWidth, 26, 700, ink, true);
       rect(W - margin - timeWidth - 20, y - 13, 2, 26, line);
       label(
-        s.static ? 'WaveLab V2' : t('Simulation time', 'زمن المحاكاة'),
+        s.static ? 'WaveLab' : t('Simulation time', 'زمن المحاكاة'),
         W - margin - timeWidth - 390,
         y,
         350,
@@ -4582,7 +4616,7 @@ const icons={"waves":"<path d=\"M2 12q2.5 2 5 0t5 0 5 0 5 0\" />\n  <path d=\"M2
     const a = document.createElement('a');
     a.download =
       [
-        'WaveLab-V2',
+        'WaveLab',
         snap.id,
         snap.ar ? 'ar' : 'en',
         snap.static ? 'data' : Number(snap.time).toFixed(2) + 's',
@@ -4606,7 +4640,7 @@ const icons={"waves":"<path d=\"M2 12q2.5 2 5 0t5 0 5 0 5 0\" />\n  <path d=\"M2
 const G = 9.81,
   TAU = 2 * Math.PI;
 const defaults = {
-  tab: 'ocean',
+  tab: 'buoy',
   ar: false,
   site: 0,
   wind: 12,
@@ -4676,7 +4710,7 @@ const source = {
   ],
   jeddah: [
     'Saudi Aramco · Jeddah Terminal, Sec. 2.1.3',
-    'https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-2025/port-of-jeddah.pdf#page=6',
+    'https://www.aramco.com/-/media/downloads/working-with-us/ports-and-terminals-july-2025/06--jeddah-terminal-compressed.pdf#page=6',
   ],
   jubail: [
     'Parker et al. (2020) · Jubail, Sec. 2.2, p. 3',
@@ -5992,7 +6026,7 @@ function otherExperiment(linked) {
     return min(1.04 * sqrt(sea.hs / 3), 1.42) * min(0.047 * h, 0.039 * w);
   }
   function type(g, text, x, y, size, color, weight = 700, maxWidth = 1e4) {
-    g.font = weight + ' ' + size + 'px Manrope,PlexArabic,Arial,sans-serif';
+    g.font = weight + ' ' + Math.max(12, size) + 'px Manrope,PlexArabic,Arial,sans-serif';
     const arabic = /[\u0600-\u06ff]/.test(text);
     g.direction = arabic ? 'rtl' : 'ltr';
     g.textAlign = 'center';
@@ -6295,7 +6329,7 @@ function otherExperiment(linked) {
     c.direction = ar ? 'rtl' : 'ltr';
     c.textAlign = align;
     c.textBaseline = 'middle';
-    c.font = weight + ' ' + (size + (ar ? 1 : 0)) + 'px Manrope, PlexArabic, Arial, sans-serif';
+    c.font = weight + ' ' + Math.max(12, size + (ar ? 1 : 0)) + 'px Manrope, PlexArabic, Arial, sans-serif';
     c.fillStyle = color;
     c.fillText(s, x, y, limit);
   }
@@ -6493,7 +6527,7 @@ function otherExperiment(linked) {
       span = bottom - top;
     const bed = bottom - 19,
       mid = top + 56 + (bed - top - 56) * 0.25;
-    const font = clamp(w / 49, 11.5, 15),
+    const font = clamp(w / 49, 12, 15),
       head = font + (compact ? 0.5 : 1.5);
     const depth = bed - mid;
     still(c, w, h, 'comparison', (bg) => {
@@ -6574,7 +6608,7 @@ function otherExperiment(linked) {
     line(c, '#b3eaff9b', 1, half - 5, bed, half + 5, bed);
     const note = 'h = ' + s.tDepth + ' m   ·   ' + L('Different distance scales', 'مقياسان مختلفان للمسافة'),
       y = bottom - 7;
-    c.font = '700 ' + font + 'px Manrope, Arial';
+    c.font = '700 ' + Math.max(12, font) + 'px Manrope, Arial';
     const ww = Math.min(w - 18, c.measureText(note).width + 26);
     box(c, half - ww / 2, y - font * 0.5 - 4, ww, font + 8, '#06253cec', 6);
     text(c, note, half, y, font, '#e5f8fc', 'center', ww - 14);
@@ -6803,7 +6837,7 @@ function otherExperiment(linked) {
       rm = R * 0.164;
     const mx = cx - R * cos(a),
       my = y - R * sin(a),
-      font = clamp(w / 55, 11.5, 16);
+      font = clamp(w / 55, 12, 16);
     const geo = { cx, y, sx, rs, re, rm, mx, my, R, mean };
     still(c, w, h, 'orbit-' + lab.phase + '-' + lab.A + '-' + lab.B, (bg) => cosmos(bg, w, h, geo, lab));
     c.save();
@@ -6900,7 +6934,7 @@ function chart(canvas, w = canvas.clientWidth, h = canvas.clientHeight, hover = 
   c.fillStyle = 'white';
   c.fillRect(0, 0, w, h);
   const fs = atExport ? 12 : w < 400 ? 10.5 : 11.5;
-  c.font = '600 ' + fs + 'px Manrope, PlexArabic, Arial';
+  c.font = '600 ' + Math.max(12, fs) + 'px Manrope, PlexArabic, Arial';
   c.textBaseline = 'middle';
   c.direction = 'ltr';
   const l = Math.max(
@@ -7033,7 +7067,7 @@ function profile(c, w, h, time) {
   g.addColorStop(1, '#205c70');
   c.fillStyle = g;
   c.fillRect(0, 0, w, h);
-  c.font = '600 11px Manrope, PlexArabic';
+  c.font = '600 12px Manrope, PlexArabic';
   c.textAlign = 'left';
   c.textBaseline = 'middle';
   c.lineWidth = 1;
@@ -7269,7 +7303,7 @@ function drawStations(c, w, h, time) {
     used = bot - top;
   const a = S.gauge;
   const text = (s, x, y, sz, col, align = 'center', wt = 650, maxW = 999) => {
-    c.font = wt + ' ' + sz + 'px Manrope,PlexArabic,Arial';
+    c.font = wt + ' ' + Math.max(12, sz) + 'px Manrope,PlexArabic,Arial';
     c.fillStyle = col;
     c.textAlign = align;
     c.textBaseline = 'middle';
@@ -7344,7 +7378,7 @@ function drawStations(c, w, h, time) {
     c.stroke();
     let title = stationName(i),
       fs = mobile ? 10 : 13;
-    c.font = '700 ' + fs + 'px Manrope,PlexArabic';
+    c.font = '700 ' + Math.max(12, fs) + 'px Manrope,PlexArabic';
     const len = c.measureText(title).width + 12;
     const bx = x + len + 15 > W ? x - 10 - len : x + 10;
     box(bx, dy - fs * 0.9, len, fs * 1.8, on ? '#ffca76' : '#0a354eea', 5);
@@ -8531,7 +8565,7 @@ ZAACAACCAACACACCCCCCCAAABBBAAAABBBBDBDBFDDFHHFHBAFFDBDBACCACCCBBDFAbUAFABJEBBDLT
   }
   function type(c, text, x, y, px = 12, col = ivory, halo = navy, anchor = 'center', weight = 700) {
     c.direction = /[\u0600-\u06ff]/.test(text) ? 'rtl' : 'ltr';
-    c.font = weight + ' ' + px + 'px Manrope,PlexArabic,Arial,sans-serif';
+    c.font = weight + ' ' + Math.max(12, px) + 'px Manrope,PlexArabic,Arial,sans-serif';
     c.textAlign = anchor;
     if (halo) {
       c.strokeStyle = halo;
@@ -10214,7 +10248,7 @@ function dynamicExperiment() {
     c.direction = /[\u0600-\u06ff]/.test(s) ? 'rtl' : 'ltr';
     c.textAlign = align;
     c.textBaseline = 'middle';
-    c.font = weight + ' ' + fs + 'px Manrope,PlexArabic,Arial,sans-serif';
+    c.font = weight + ' ' + Math.max(12, fs) + 'px Manrope,PlexArabic,Arial,sans-serif';
     c.fillStyle = color;
     c.fillText(s, x, y + 0.16, width);
   }
@@ -10689,7 +10723,7 @@ function drawDynamic(c, w, h, t) {
   }
   arrow(0, 80, 46, '#ffd180');
   const label = (x, y, v, color, max) => {
-    c.font = '700 ' + fs + 'px Manrope,PlexArabic';
+    c.font = '700 ' + Math.max(12, fs) + 'px Manrope,PlexArabic';
     c.textAlign = 'center';
     c.textBaseline = 'middle';
     const width = Math.min(c.measureText(v).width + 23, max);
@@ -10778,7 +10812,7 @@ function drawDynamic(c, w, h, t) {
   function buoyControls() {
     const body =
       slider('hour', L('Report time (UTC)', 'وقت الرصد (UTC)'), 'clock-3', 0, 23, 1, '') +
-      segment('hour', L('Compare equal peak periods', 'قارن عند تساوي دورة الذروة'), [
+      segment('hour', L('Two readings with the same wave period', 'قارن عند تساوي دورة الذروة'), [
         [9, '09:50'],
         [21, '21:50'],
       ]) +
@@ -10817,8 +10851,8 @@ function drawDynamic(c, w, h, t) {
         pair(L('Report time', 'وقت الرصد'), utc + ' UTC'),
       ],
       metrics: [
-        metric(L('Significant height', 'ارتفاع الموج المميّز'), n(hs), 'm', 'waves-arrow-up'),
-        metric(L('Dominant period', 'الدورة السائدة'), n(dpd), 's', 'timer'),
+        metric(L('Wave height (highest third)', 'ارتفاع الموج المميّز'), n(hs), 'm', 'waves-arrow-up'),
+        metric(L('Main wave period', 'الدورة السائدة'), n(dpd), 's', 'timer'),
         metric(L('Average period', 'متوسط الدورة'), n(apd), 's', 'activity'),
         metric(L('Estimated energy', 'الطاقة المقدّرة'), n(energy), 'kJ/m²', 'zap'),
       ],
@@ -10946,7 +10980,7 @@ function drawDynamic(c, w, h, t) {
     const scale = Math.min(1.65, Math.max(0.85, Math.min(w / 740, h / 390)));
     const text = (str, x, y, px, color, align = 'center', weight = 700, max = w) => {
       c.direction = /[ء-ي]/.test(str) ? 'rtl' : 'ltr';
-      c.font = weight + ' ' + px + 'px Manrope,PlexArabic,Arial';
+      c.font = weight + ' ' + Math.max(12, px) + 'px Manrope,PlexArabic,Arial';
       c.textAlign = align;
       c.textBaseline = 'middle';
       c.fillStyle = color;
@@ -11961,7 +11995,7 @@ function drawCalendar(c, w, h) {
     c.textBaseline = 'middle';
     c.textAlign = align;
     c.fillStyle = color;
-    c.font = (ar ? '600 ' : '700 ') + size + 'px Manrope, PlexArabic, sans-serif';
+    c.font = (ar ? '600 ' : '700 ') + Math.max(12, size) + 'px Manrope, PlexArabic, sans-serif';
     c.fillText(t, x, y, max);
   }
   const live = c.canvas.isConnected;
@@ -12479,7 +12513,7 @@ function composePoster(image, wide, credit, other, edition) {
     c.fill(new Path2D(path.getAttribute('d')));
   });
   c.restore();
-  label(L('WaveLab', 'مختبر الأمواج'), 158, 79, 345, 49, 800);
+  label('WaveLab', 158, 79, 345, 49, 800);
   const signature = credit.trim() || L('Ocean & Coastal Waves Lab', 'فيزياء أمواج البحار والسواحل');
   label(signature, 548, 78, W - 800, 33, 650, white, true);
   rect(W - 210, 52, 2, 52, '#487582');
@@ -12684,7 +12718,7 @@ function openStudio() {
   ];
   if (caseA()) formats.unshift(['pair', L('Compare', 'مقارنة'), 'A + B']);
   else if (studioFormat === 'pair') studioFormat = 'portrait';
-  const title = L('LinkedIn studio', 'صور لينكدإن');
+  const title = L('Picture', 'صورة');
   panel.innerHTML = `<div class="studio-content"><div class="studio-menu">
  <div class="cardhead"><h2 id="studioTitle">${title}</h2><button id="studioClose" autofocus aria-label="${L('Close', 'إغلاق')}">${icon('x')}</button></div>
  <div id="layoutOptions" role="group" aria-label="${L('Image format', 'تنسيق الصورة')}">${formats.map(([id, text, ratio]) => `<button data-poster="${id}">${text}<small dir="ltr">${ratio}</small></button>`).join('')}</div>
@@ -12746,7 +12780,7 @@ function openStudio() {
       refresh();
     };
     $('savePoster').onclick = () => {
-      const name = 'WaveLab-V2-' + S.tab + '-' + (S.ar ? 'ar' : 'en') + '-' + studioFormat + '.png';
+      const name = 'WaveLab-' + S.tab + '-' + (S.ar ? 'ar' : 'en') + '-' + studioFormat + '.png';
       $('preview').firstChild.toBlob((blob) => {
         if (!blob) {
           $('sizeInfo').textContent = L('Please retry', 'حاول من جديد');
@@ -12823,7 +12857,7 @@ function slideBook(index, author) {
       c.fill(new Path2D(p.getAttribute('d')));
     });
     c.restore();
-    text(L('WaveLab', 'مختبر الأمواج'), 176, 92, 440, 55, 800);
+    text('WaveLab', 176, 92, 440, 55, 800);
     text(
       author || L('Ocean & Coastal Waves Lab', 'فيزياء أمواج البحار والسواحل'),
       642,
@@ -12971,7 +13005,7 @@ function openSlides() {
   playing = false;
   last = 0;
   panel.innerHTML = `<div class="cardhead"><h2 id="slideTitle">${L('Guided slides', 'شرائح الجولات')}</h2><button id="closeSlides" aria-label="${L('Close', 'إغلاق')}">${icon('x')}</button></div>
- <p>${L('Save a portrait PDF for LinkedIn. Each experiment uses the guided examples, with a cover and linked sources.', 'احفظ ملفاً عمودياً بصيغة PDF للينكدإن. تستخدم التجارب أمثلة الجولة الإرشادية مع غلاف وروابط للمراجع.')}</p>
+ <p>${L('Save a portrait PDF to share. Each experiment uses the guided examples, with a cover and linked sources.', 'احفظ ملفاً عمودياً بصيغة PDF للينكدإن. تستخدم التجارب أمثلة الجولة الإرشادية مع غلاف وروابط للمراجع.')}</p>
  <label for="bookRoute">${L('Choose a guided demo', 'اختر جولة إرشادية')}</label>
  <div class="select">${icon('book-open')}<select id="bookRoute">${journeys()
    .map(([title], i) => `<option value="${i}" ${entry === i ? 'selected' : ''}>${title}</option>`)
@@ -13026,7 +13060,7 @@ function openSlides() {
       const file = await pdfPages(entries);
       const el = document.createElement('a');
       el.download =
-        'WaveLab-V2-' +
+        'WaveLab-' +
         ['Wind-to-reef', 'Saudi-coasts', 'Coastal-protection'][i] +
         '-' +
         (S.ar ? 'AR' : 'EN') +
@@ -13061,10 +13095,10 @@ Object.assign(icons, {
   left: '<path d="M14 6l-6 6 6 6"/>',
 });
 const groups = () => [
+  [L('Saudi coast', 'الساحل السعودي'), ['buoy', 'record', 'gauges', 'farasan', 'reef']],
   [L('Wave physics', 'فيزياء الأمواج'), ['ocean', 'dispersion', 'tides']],
   [L('Coastal processes', 'الظواهر الساحلية'), ['shore', 'rip', 'tsunami']],
   [L('Coastal engineering', 'الهندسة الساحلية'), ['structure', 'surge', 'harbor']],
-  [L('Saudi coast', 'الساحل السعودي'), ['farasan', 'reef', 'gauges', 'buoy', 'record']],
 ];
 function experimentRail() {
   const names = tabs();
@@ -13711,9 +13745,9 @@ function topbar() {
   const root = document.documentElement;
   root.lang = S.ar ? 'ar' : 'en';
   root.dir = S.ar ? 'rtl' : 'ltr';
-  $('name').textContent = L('WaveLab', 'مختبر الأمواج');
+  $('name').textContent = 'WaveLab';
   $('tagline').textContent = L('Ocean & Coastal Waves Lab', 'فيزياء أمواج البحار والسواحل');
-  document.title = L('WaveLab', 'مختبر الأمواج') + ' · ' + lab.title;
+  document.title = L('WaveLab · Red Sea wave lab · Siraj Qutb', 'WaveLab · مختبر أمواج البحر الأحمر · سراج قطب');
   const demo = tour < 0 ? L('Guided demo', 'جولة إرشادية') : L('End demo', 'إنهاء الجولة');
   $('guide').innerHTML =
     icon(tour < 0 ? 'circle-play' : 'x') +
@@ -13730,7 +13764,7 @@ function topbar() {
     icon('download') + '<span>' + L('Export', 'تصدير') + '</span>' + icon('chevron-down');
   title('export', L('Export', 'تصدير'));
   $('downloads').innerHTML = [
-    ['post', 'image', L('LinkedIn studio', 'صور لينكدإن')],
+    ['post', 'image', L('Picture', 'صورة')],
     ['png', 'table-2', L('Data card', 'بطاقة النتائج')],
     ['slides', 'book-open', L('Guided slides', 'شرائح الجولات')],
     ['pdf', 'file-text', L('Lab report', 'تقرير المختبر')],
@@ -13750,7 +13784,7 @@ function topbar() {
   title('prevLab', L('Previous experiment', 'التجربة السابقة'));
   title('nextLab', L('Next experiment', 'التجربة التالية'));
   document.querySelector('footer').innerHTML =
-    `<span>${icon('flask-conical')}${noDesign()}</span><bdi>WaveLab · v2.0</bdi>`;
+    `<span>${icon('flask-conical')}${noDesign()}</span>`;
 }
 function segment(key, label, options) {
   return `<div class="control"><div class="label">${label}</div><div class="segment" role="group" aria-label="${label}">${options.map(([val, txt]) => `<button data-choice="${key}" data-value="${val}" aria-pressed="${S[key] === val}">${txt}</button>`).join('')}</div></div>`;
@@ -14082,8 +14116,35 @@ function drawStudy(c, w, h) {
   else if (['shore', 'reef', 'structure'].includes(S.tab)) drawCoast(c, w, h, simTime, S, sea, lab, L);
   else drawDiagram(c, w, h, simTime, S, sea, lab, L);
 }
+// The opening question, answered from the published buoy record.
+function lead() {
+  const box = $('lead'),
+    show = S.tab === 'buoy' && tour < 0;
+  box.hidden = !show;
+  if (!show) return;
+  const focus = document.activeElement?.id === 'leadGo',
+    top = S.hour === 21,
+    utc = String(S.hour).padStart(2, '0') + ':50',
+    local = String((S.hour + 3) % 24).padStart(2, '0') + ':50',
+    day = S.hour > 20 ? 10 : 9;
+  box.innerHTML = `<div><h1>${L('How rough can the Red Sea get?', 'إلى أي ارتفاع تصل أمواج البحر الأحمر؟')}</h1>
+  <p>${L('This buoy, moored off Thuwal by KAUST, measured the waves hour by hour through 2009. These are its published readings from the roughest day.', 'قاست هذه العوّامة التي ثبّتتها كاوست قبالة ثول الأمواج ساعة بساعة خلال عام 2009. وهذه قراءاتها المنشورة في أشد أيام السنة أمواجًا.')}</p></div>
+  <div class="lead-side"><div class="lead-stat"><b dir="ltr">${lab.metrics[0].value}</b><span>${
+    top
+      ? L('was the highest reading of the year, at ' + iso(local) + ' on ' + day + ' May 2009 in Saudi Arabia', 'أعلى قراءة في السنة، عند الساعة ' + iso(local) + ' يوم ' + day + ' مايو 2009 بتوقيت السعودية')
+      : L('at ' + iso(local) + ' on ' + day + ' May 2009 in Saudi Arabia', 'عند الساعة ' + iso(local) + ' يوم ' + day + ' مايو 2009 بتوقيت السعودية')
+  }</span></div>
+  <p class="lead-note">${
+    S.hour === 9
+      ? L('Twelve hours later the waves came just as often, every 9.09 s, but carried 4.69 times the energy.', 'بعد اثنتي عشرة ساعة بقيت الدورة السائدة ' + iso('9.09 s') + '، لكن الأمواج حملت ' + iso('4.69') + ' أمثال الطاقة.')
+      : L('This is the average of the highest third of the waves. Single waves can be higher.', 'هذا متوسط أعلى ثلث من الأمواج، وقد تكون بعض الأمواج المنفردة أعلى.')
+  }</p>
+  <div class="lead-actions"><button class="primary" id="leadGo">${S.hour === 9 ? L('Jump to the peak', 'انتقل إلى الذروة') : L('Compare with 12 hours earlier', 'قارن بما قبل 12 ساعة')}</button><button id="leadSea" data-tab="ocean">${icon('waves')}${L('Open the moving sea', 'افتح البحر المتحرك')}</button></div></div>`;
+  if (focus) $('leadGo').focus({ preventScroll: true });
+}
 function repaint(full = true) {
   updateData();
+  lead();
   if (full) {
     topbar();
     tourUI();
@@ -14248,6 +14309,10 @@ document.addEventListener('click', (e) => {
       break;
     case 'language':
       S.ar = !S.ar;
+      repaint();
+      break;
+    case 'leadGo':
+      S.hour = S.hour === 9 ? 21 : 9;
       repaint();
       break;
     case 'reset':
